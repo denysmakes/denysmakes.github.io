@@ -25,12 +25,12 @@ const action = ([text, href, ico], i) => (href
 
 const actions = (list) => `<div class="actions">${list.map(action).join('')}</div>`;
 
-const arrows = (ui) => `<div class="arrows"><button type="button" class="round" data-step="-1" aria-label="${esc(ui.prev)}" disabled>${icon('prev')}</button><button type="button" class="round" data-step="1" aria-label="${esc(ui.next)}">${icon('next')}</button></div>`;
+const arrows = (ui) => `<div class="arrows"><button type="button" class="round" data-step="-1" aria-label="${esc(ui.prev)}" aria-disabled="true">${icon('prev')}</button><button type="button" class="round" data-step="1" aria-label="${esc(ui.next)}">${icon('next')}</button></div>`;
 
 const slides = (v, ui, name, shots, { captions = true, video = null, cls = '' } = {}) => `<div class="slides ${cls}"><ul class="track" tabindex="0" aria-label="${esc(`${name}: ${ui.shots.toLowerCase()}`)}">${shots.map((s, i) => {
   const pic = video && !i
     ? `<button type="button" class="video" data-video="${video}" data-title="${esc(s.alt)}" aria-label="${esc(ui.play)}">${img(v, s, { alt: false })}<span class="disc">${icon('play')}</span></button>`
-    : img(v, s, { alt: !captions });
+    : `<button type="button" class="pic" data-zoom aria-label="${esc(`${ui.zoom}: ${s.alt}`)}">${img(v, s, { alt: false })}</button>`;
   return `<li style="--r:${(s.w / s.h).toFixed(4)}"><figure>${pic}${captions ? `<figcaption>${type(s.alt)}</figcaption>` : ''}</figure></li>`;
 }).join('')}</ul>${shots.length > 1 ? arrows(ui) : ''}</div>`;
 
@@ -45,8 +45,7 @@ const workSheet = (v, p, id, x) => sheet(id, `work ${id}`, `${top(v, id, p.ui, x
 const ideaSheet = (v, p, x, site) => sheet('idea', 'idea', `${top(v, 'idea', p.ui, x.title)}<div class="text"><p>${type(x.text)}</p><div class="actions"><a class="btn quiet" href="mailto:${site.email}"><span>${site.email}</span>${icon('mail', 'mv')}</a></div></div>
 <form class="form" action="${site.form}" method="post" novalidate data-error="${esc(x.form.error)}" data-done="${esc(x.form.done)}" data-sending="${esc(x.form.sending)}" data-mail="${esc(x.form.badEmail)}" data-short="${esc(x.form.short)}">
 <input type="hidden" name="form-name" value="contact"><input type="hidden" name="app" value="other"><input type="hidden" name="language" value="${p.lang}"><p class="trap"><label>Website <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<div class="pair"><label class="field"><input name="name" maxlength="80" autocomplete="name" placeholder=" "><span>${type(x.form.name)}</span></label><label class="field"><input name="email" type="email" maxlength="120" autocomplete="email" required placeholder=" " aria-describedby="e-email"><span>${type(x.form.email)}</span></label></div>
-<p class="err" id="e-email" aria-live="polite"></p>
+<div class="pair"><div><label class="field"><input name="name" maxlength="80" autocomplete="name" placeholder=" "><span>${type(x.form.name)}</span></label></div><div><label class="field"><input name="email" type="email" maxlength="120" autocomplete="email" required placeholder=" " aria-describedby="e-email"><span>${type(x.form.email)}</span></label><p class="err" id="e-email" aria-live="polite"></p></div></div>
 <label class="field area"><textarea name="message" maxlength="6000" required placeholder=" " aria-describedby="e-message"></textarea><span>${type(x.form.message)}</span></label>
 <p class="err" id="e-message" aria-live="polite"></p>
 <div class="end"><button class="btn main" type="submit"><span data-label>${type(x.form.send)}</span>${icon('send', 'mv')}</button><p>${type(x.form.note)}</p></div>
@@ -129,6 +128,7 @@ ${['kopiyka', 'smak', 'precedent', 'rozklad'].map((id) => workSheet(v, p, id, p.
 ${ideaSheet(v, p, p.items.idea, site)}
 ${aboutSheet(v, p, site)}
 ${supportSheet(v, p, site)}
+<dialog class="zoom" aria-label="${p.ui.shots}"><img alt=""><button type="button" class="round big" data-unzoom aria-label="${p.ui.close}">${icon('close')}</button><button type="button" class="round big" data-turn="-1" aria-label="${p.ui.prev}">${icon('prev')}</button><button type="button" class="round big" data-turn="1" aria-label="${p.ui.next}">${icon('next')}</button></dialog>
 <script>${js}</script>
 </body>
 </html>

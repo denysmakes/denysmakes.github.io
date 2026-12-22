@@ -15,10 +15,11 @@ const labels = () => {
   $('.labs').style.setProperty('--lw', `${Math.ceil(el.getBoundingClientRect().width)}px`);
 };
 const place = () => {
-  const b = buttons[now];
-  pill.style.width = `${b.offsetWidth}px`;
-  pill.style.height = `${b.offsetHeight}px`;
-  pill.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+  const b = buttons[now].getBoundingClientRect();
+  const t = tabs.getBoundingClientRect();
+  pill.style.width = `${b.width}px`;
+  pill.style.height = `${b.height}px`;
+  pill.style.transform = `translate(${b.left - t.left}px,${b.top - t.top}px)`;
   tabs.classList.add('live');
 };
 const smile = (on) => {
@@ -98,13 +99,13 @@ const shape = (el) => {
   const b = r.width * 0.7143;
   const c = r.height * 0.075;
   const d = r.height * 0.5;
-  return el.classList.contains('dee') ? `${box}${a}px ${b}px ${b}px ${a}px / ${c}px ${d}px ${d}px ${c}px)` : `${box}${Math.min(r.height / 2, 36)}px)`;
+  return el.classList.contains('dee') ? `${box}${a}px ${b}px ${b}px ${a}px / ${c}px ${d}px ${d}px ${c}px)` : `${box}${'28px '.repeat(4)}/ ${'28px '.repeat(4)})`;
 };
 const FULL = 'inset(0px 0px 0px 0px round 0px 0px 0px 0px / 0px 0px 0px 0px)';
 const seed = (id) => (ids.includes(id) ? $('.dee') : $(`[data-open="${id}"]`));
 let running = null;
-const move = (d, clipPath, options, after = () => {}) => {
-  const a = d.animate({ clipPath }, { ...options, fill: 'both' });
+const move = (d, clipPath, opacity, options, after = () => {}) => {
+  const a = d.animate([{ clipPath: clipPath[0], opacity: opacity[0], offset: 0 }, { opacity: 1, offset: opacity[2] }, { clipPath: clipPath[1], opacity: opacity[1], offset: 1 }], { ...options, fill: 'both' });
   running = a;
   a.finished.then(() => { after(); a.cancel(); if (running === a) running = null; }, () => {});
 };
@@ -123,19 +124,20 @@ const show = (id, still) => {
   $$('.track', d).forEach((t) => t.dispatchEvent(new Event('scroll')));
   if (still || calm.matches) return;
   d.classList.add('show');
-  move(d, [shape(seed(id)), FULL], { duration: 560, easing: 'cubic-bezier(.3,.9,.2,1)' });
+  move(d, [shape(seed(id)), FULL], [0, 1, 0.12], { duration: 560, easing: 'cubic-bezier(.3,.9,.2,1)' });
   setTimeout(() => d.classList.remove('show'), 1100);
 };
 const hide = (d) => {
   if (!d?.open) return;
-  const end = () => { stopVideo(d); d.close(); document.documentElement.style.overflow = ''; };
+  const end = () => { stopVideo(d); d.close(); $('.in', d).getAnimations().forEach((x) => x.cancel()); document.documentElement.style.overflow = ''; };
   running?.finish();
   if (calm.matches) return end();
-  move(d, [FULL, shape(seed(d.id))], { duration: 400, easing: 'cubic-bezier(.5,0,.2,1)' }, end);
+  $('.in', d).animate({ opacity: [1, 0] }, { duration: 140, fill: 'forwards' });
+  move(d, [FULL, shape(seed(d.id))], [1, 0, 0.7], { duration: 400, easing: 'cubic-bezier(.5,0,.2,1)' }, end);
 };
 const sync = (still) => {
   const id = hashId();
-  const open = $('dialog[open]');
+  const open = $('dialog.sheet[open]');
   if (open && open.id !== id) hide(open);
   if (id) {
     if (ids.includes(id)) pick(ids.indexOf(id));
@@ -145,7 +147,7 @@ const sync = (still) => {
 const go = (id) => { smile(false); history.pushState({ sheet: true }, '', `#${id}`); show(id); };
 const back = () => {
   if (history.state?.sheet) history.back();
-  else { history.replaceState(null, '', location.pathname); hide($('dialog[open]')); }
+  else { history.replaceState(null, '', location.pathname); hide($('dialog.sheet[open]')); }
 };
 addEventListener('popstate', () => sync());
 $$('[data-go]').forEach((b) => b.addEventListener('click', (e) => {
@@ -155,7 +157,7 @@ $$('[data-go]').forEach((b) => b.addEventListener('click', (e) => {
   go(ids[now]);
 }));
 $$('[data-open]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); go(b.dataset.open); }));
-$$('dialog').forEach((d) => {
+$$('dialog.sheet').forEach((d) => {
   d.addEventListener('cancel', (e) => { e.preventDefault(); back(); });
   $('[data-close]', d).addEventListener('click', back);
 });
@@ -168,16 +170,73 @@ $$('.slides').forEach((s) => {
   if (!ends.length) return;
   const step = () => items[1].offsetLeft - items[0].offsetLeft;
   const state = () => {
-    ends[0].disabled = t.scrollLeft < 8;
-    ends[1].disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 8;
+    ends[0].setAttribute('aria-disabled', t.scrollLeft < 8);
+    ends[1].setAttribute('aria-disabled', t.scrollLeft + t.clientWidth > t.scrollWidth - 8);
   };
   t.addEventListener('scroll', state, { passive: true });
   ends.forEach((b) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-disabled') === 'true') return;
     const dir = Number(b.dataset.step);
     const x = items.map((i) => i.offsetLeft - items[0].offsetLeft);
     const next = dir > 0 ? x.find((v) => v > t.scrollLeft + 8) : x.filter((v) => v < t.scrollLeft - 8).pop();
     t.scrollTo({ left: next ?? t.scrollLeft + dir * step(), behavior: calm.matches ? 'auto' : 'smooth' });
   }));
+});
+
+const zoom = $('.zoom');
+const big = $('img', zoom);
+let pics = [];
+let seen = 0;
+const still = (m, k) => m.animate(k, { duration: calm.matches ? 0 : 360, easing: 'cubic-bezier(.2,.8,.2,1)' });
+const between = () => {
+  const a = $('img', pics[seen]).getBoundingClientRect();
+  const z = big.getBoundingClientRect();
+  return `translate(${a.x + a.width / 2 - z.x - z.width / 2}px,${a.y + a.height / 2 - z.y - z.height / 2}px) scale(${a.width / z.width})`;
+};
+const frame = () => {
+  const m = $('img', pics[seen]);
+  big.width = m.getAttribute('width');
+  big.height = m.getAttribute('height');
+  big.src = m.currentSrc || m.src;
+  big.alt = pics[seen].closest('figure').querySelector('figcaption')?.textContent || pics[seen].getAttribute('aria-label').split(': ')[1];
+  $('[data-turn="-1"]', zoom).setAttribute('aria-disabled', seen === 0);
+  $('[data-turn="1"]', zoom).setAttribute('aria-disabled', seen === pics.length - 1);
+};
+const turn = (n) => {
+  if (!pics[seen + n]) return;
+  seen += n;
+  frame();
+  pics[seen].closest('.track').scrollTo({ left: pics[seen].closest('li').offsetLeft - pics[seen].closest('.track').children[0].offsetLeft });
+  still(big, { opacity: [0, 1], transform: [`translateX(${n * 64}px)`, 'none'] });
+};
+const unzoom = () => {
+  if (!zoom.open || zoom.dataset.out) return;
+  zoom.dataset.out = '1';
+  $$('.round', zoom).forEach((b) => still(b, { opacity: [1, 0] }));
+  zoom.animate({ backgroundColor: ['#2a0614', '#2a061400'] }, { duration: calm.matches ? 0 : 300 });
+  still(big, { transform: ['none', between()] }).finished.then(() => { delete zoom.dataset.out; zoom.close(); });
+};
+$$('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
+  pics = $$('[data-zoom]', b.closest('.track'));
+  seen = pics.indexOf(b);
+  frame();
+  zoom.showModal();
+  zoom.animate({ backgroundColor: ['#2a061400', '#2a0614'] }, { duration: calm.matches ? 0 : 300 });
+  still(big, { transform: [between(), 'none'] });
+}));
+$$('[data-turn]', zoom).forEach((b) => b.addEventListener('click', () => turn(Number(b.dataset.turn))));
+$('[data-unzoom]').addEventListener('click', unzoom);
+big.addEventListener('click', () => { if (!swiped) unzoom(); });
+zoom.addEventListener('cancel', (e) => { e.preventDefault(); unzoom(); });
+zoom.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
+big.addEventListener('pointerdown', (e) => {
+  const x = e.clientX;
+  addEventListener('pointerup', (u) => {
+    if (Math.abs(u.clientX - x) < 40) return;
+    swiped = true;
+    turn(u.clientX < x ? 1 : -1);
+    setTimeout(() => { swiped = false; }, 60);
+  }, { once: true });
 });
 
 $$('[data-video]').forEach((b) => b.addEventListener('click', () => {
@@ -240,6 +299,7 @@ form.addEventListener('submit', async (e) => {
   }
   send.disabled = false;
   word.textContent = idle;
+  if (!form.hidden) send.focus();
 });
 $('[data-again]').addEventListener('click', () => { done.hidden = true; form.hidden = false; form.elements.message.focus(); });
 })();
