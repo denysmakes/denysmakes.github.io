@@ -25,6 +25,7 @@ const smile = (on) => {
   root.classList.toggle('smile', on);
   $('.eyes').setAttribute('aria-pressed', on);
 };
+const warm = () => $$(`#${ids[now]} img[loading]`).forEach((m) => m.removeAttribute('loading'));
 const pick = (i, focus) => {
   if (i < 0 || i >= ids.length) return;
   now = i;
@@ -45,6 +46,7 @@ const pick = (i, focus) => {
   labels();
   place();
   store.set(id);
+  if (document.readyState === 'complete') warm();
   if (focus) buttons[i].focus();
 };
 
@@ -56,6 +58,8 @@ root.classList.toggle('first', !quiet);
 pick(start >= 0 ? start : saved >= 0 && quiet ? saved : 0);
 requestAnimationFrame(() => requestAnimationFrame(() => tabs.classList.add('move')));
 if (!quiet) setTimeout(() => root.classList.remove('first'), 1800);
+
+addEventListener('load', () => setTimeout(warm, 400));
 
 const settle = () => { tabs.classList.remove('move'); place(); labels(); requestAnimationFrame(() => tabs.classList.add('move')); };
 new ResizeObserver(settle).observe(tabs);
@@ -99,18 +103,27 @@ const shape = (el) => {
 const FULL = 'inset(0px 0px 0px 0px round 0px 0px 0px 0px / 0px 0px 0px 0px)';
 const seed = (id) => (ids.includes(id) ? $('.dee') : $(`[data-open="${id}"]`));
 let running = null;
+const move = (d, clipPath, options, after = () => {}) => {
+  const a = d.animate({ clipPath }, { ...options, fill: 'both' });
+  running = a;
+  a.finished.then(() => { after(); a.cancel(); if (running === a) running = null; }, () => {});
+};
 const stopVideo = (d) => $$('iframe', d).forEach((f) => f.replaceWith(f.facade));
 const show = (id, still) => {
   const d = $(`dialog[id="${id}"]`);
+  if (running) {
+    running.finish();
+    setTimeout(() => { if (hashId() === id) show(id, still); });
+    return;
+  }
   if (d.open) return;
-  running?.finish();
   d.showModal();
   d.scrollTop = 0;
   document.documentElement.style.overflow = 'hidden';
   $$('.track', d).forEach((t) => t.dispatchEvent(new Event('scroll')));
   if (still || calm.matches) return;
   d.classList.add('show');
-  running = d.animate({ clipPath: [shape(seed(id)), FULL] }, { duration: 560, easing: 'cubic-bezier(.3,.9,.2,1)' });
+  move(d, [shape(seed(id)), FULL], { duration: 560, easing: 'cubic-bezier(.3,.9,.2,1)' });
   setTimeout(() => d.classList.remove('show'), 1100);
 };
 const hide = (d) => {
@@ -118,9 +131,7 @@ const hide = (d) => {
   const end = () => { stopVideo(d); d.close(); document.documentElement.style.overflow = ''; };
   running?.finish();
   if (calm.matches) return end();
-  running = d.animate({ clipPath: [FULL, shape(seed(d.id))] }, { duration: 400, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
-  const a = running;
-  a.finished.then(() => { end(); a.cancel(); }, () => {});
+  move(d, [FULL, shape(seed(d.id))], { duration: 400, easing: 'cubic-bezier(.5,0,.2,1)' }, end);
 };
 const sync = (still) => {
   const id = hashId();

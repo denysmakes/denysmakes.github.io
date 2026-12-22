@@ -42,6 +42,7 @@ h1 .v{grid-area:1/1;pointer-events:none}
 [data-v].past .w,[data-v].past.obj{pointer-events:none}
 h1 .past .w,.labs .past{transform:translateY(-132%);opacity:0}
 h1 .next .w,.labs .next{transform:translateY(132%);opacity:0}
+.ln:first-child .w,h1 .past .ln:first-child .w,h1 .next .ln:first-child .w{transition:none;transform:none}
 .subs .past{transform:translateY(-16px);opacity:0}.subs .next{transform:translateY(16px);opacity:0}
 .cta{display:flex;align-items:center;gap:16px;height:clamp(56px,7.6vh,72px);padding:0 28px 0 32px;border-radius:36px;background:var(--ink);color:#fff;font-size:22px;line-height:32px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .24s}
 .cta .i{width:28px;height:28px;transition:transform .4s var(--spring)}
