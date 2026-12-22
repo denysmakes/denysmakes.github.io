@@ -13,5 +13,5 @@
 - Форма йде на воркер `www` (`stepovyk/steppe-site`, `POST /api/forms`, форма `contact`, `app=other`), записи – D1 `steppe-forms`.
 - CSP у `<meta>` з хешем скрипту рахує збирання; зовнішніх скриптів, шрифтів і лічильників немає, відео YouTube вантажиться лише після натискання.
 - Публікація: пуш `main` у `denysmakes/denysmakes.github.io` (з хмари напряму через застосунок Claude на GitHub) і той самий пуш у приватний `stepovyk/denysmakes`.
-- Перевірка після змін: усі вкладки й вікна на 320–3840 px обома мовами, без виходу за край, без помилок консолі, axe без порушень.
+- Перевірка після змін: Chrome, Firefox і WebKit (`npx playwright install firefox webkit` у хмарі працює), усі вкладки й вікна на 320–3840 px обома мовами, без виходу за край, без помилок консолі, axe без порушень.
 - Старе ім'я – Stepovyk; адреси `stepovyk.github.io` і GitHub `stepovyk` не перейменовувати.

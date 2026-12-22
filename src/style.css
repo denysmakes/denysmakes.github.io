@@ -469,6 +469,9 @@ h1 .ln:first-child {
   letter-spacing: -0.02em;
   font-weight: 700;
 }
+.top h2 span {
+  text-wrap: balance;
+}
 .top img {
   flex: none;
   width: var(--thumb);
