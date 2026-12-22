@@ -8,5 +8,6 @@
 - Нова робота: запис в `items` обох мов і в `order`, предмет `art/<id>.svg` (полотно 224×320, предмет у центрі 100,160), знімки в `media/`, значок у `src/icons.json` (Lucide або Simple Icons).
 - Форма йде на воркер `www` (`stepovyk/steppe-site`, `POST /api/forms`, форма `contact`, `app=other`), записи – D1 `steppe-forms`.
 - CSP у `<meta>` з хешем скрипту рахує збирання; зовнішніх скриптів, шрифтів і лічильників немає, відео YouTube вантажиться лише після натискання.
+- Публікація: пуш `main` у `denysmakes/denysmakes.github.io` (з хмари напряму через застосунок Claude на GitHub) і той самий пуш у приватний `stepovyk/denysmakes`.
 - Перевірка після змін: усі вкладки й вікна на 320–3840 px обома мовами, без виходу за край, без помилок консолі, axe без порушень.
 - Старе ім'я – Stepovyk; адреси `stepovyk.github.io` і GitHub `stepovyk` не перейменовувати.
