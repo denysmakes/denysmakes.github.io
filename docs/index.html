@@ -72,9 +72,9 @@ h1 .past .w,.labs .past{transform:translateY(-132%);opacity:0}
 h1 .next .w,.labs .next{transform:translateY(132%);opacity:0}
 .ln:first-child .w,h1 .past .ln:first-child .w,h1 .next .ln:first-child .w{transition:none;transform:none}
 .subs .past{transform:translateY(-16px);opacity:0}.subs .next{transform:translateY(16px);opacity:0}
-.cta{display:flex;align-items:center;gap:16px;height:clamp(56px,7.6vh,72px);padding:0 28px 0 32px;border-radius:36px;background:var(--ink);color:#fff;font-size:22px;line-height:32px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .24s}
-.cta .i{width:28px;height:28px;transition:transform .4s var(--spring)}
-.labs{display:grid;height:32px;overflow:hidden;width:var(--lw,auto);transition:width .48s var(--out)}
+.cta{display:flex;align-items:center;gap:16px;height:clamp(56px,7.6vh,72px);padding:0 36px;border-radius:36px;background:var(--ink);color:#fff;font-size:22px;line-height:32px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .24s}
+.labs{display:grid;height:32px;overflow:hidden;width:var(--lw,auto);transition:width .48s var(--out),transform .24s}
+.cta:active .labs{transform:scale(.97)}
 .labs span{grid-area:1/1;justify-self:start;transition:transform .5s var(--out),opacity .24s}
 .stage{container-type:size;height:100%;min-height:0;display:grid;place-items:center}
 .face{--u:round(down,min(100cqw/180,100cqh/160,6px),.125px);position:relative;width:calc(var(--u)*168);height:calc(var(--u)*160);touch-action:pan-y;transition:transform .64s var(--spring)}
@@ -225,7 +225,6 @@ figcaption{font-size:20px;line-height:28px;font-weight:600;color:#ffeae1}
 .chip:hover,.tabs button:not([aria-pressed=true]):hover{background:#fff}
 .logo:hover .logo-m{transform:rotate(90deg)}
 .cta:hover,.root:not(.smile) .dee:hover .glass,.root:not(.smile) .eyes:hover i{background:var(--ink2)}
-.cta:hover .i{transform:rotate(90deg)}
 .dee:hover .obj:not(.past):not(.next){transform:rotate(-8deg)}
 .round:not([aria-disabled=true]):hover{background:var(--ink3)}
 .big:hover .i{transform:rotate(90deg)}
@@ -272,7 +271,7 @@ body{font-size:18px;line-height:26px}
 .tabs .i{width:26px;height:26px}
 .pill{border-radius:20px}
 .subs{font-size:18px;line-height:26px}
-.cta{font-size:20px;padding:0 24px 0 28px}
+.cta{font-size:20px;padding:0 32px}
 .actions .btn,.links .btn{flex:1 1 100%}
 .top h2{gap:12px}
 .pair{grid-template-columns:1fr}
@@ -284,7 +283,7 @@ body{font-size:18px;line-height:26px}
 .links .btn{min-height:64px;font-size:20px}
 }
 @media (max-width:359px) and (max-height:639px){.tabs .i{display:none}.tabs button{height:48px!important}.subs{font-size:17px;line-height:22px}.root{gap:12px;padding-block:12px}.hero{gap:10px}}
-@media (max-width:359px){.tabs button{font-size:14px}.chip{height:44px}.chip:not(.lang){width:44px}.side{gap:6px}.chip.lang{padding:0 12px}.top h2{font-size:24px}.card .btn{flex:1 1 100%!important}.logo svg{height:36px}.btn,.links .btn{font-size:17px;padding:12px 16px}.cta{font-size:18px;padding:0 20px 0 24px;gap:12px}}
+@media (max-width:359px){.tabs button{font-size:14px}.chip{height:44px}.chip:not(.lang){width:44px}.side{gap:6px}.chip.lang{padding:0 12px}.top h2{font-size:24px}.card .btn{flex:1 1 100%!important}.logo svg{height:36px}.btn,.links .btn{font-size:17px;padding:12px 16px}.cta{font-size:18px;padding:0 24px}}
 @media (max-width:899px) and (max-height:859px){.hero{gap:16px}.say{gap:12px}.cta{height:52px;font-size:19px}}
 @media (min-width:700px) and (max-width:899px) and (min-height:1000px){.fig{display:grid}.about .in,.support .in{grid-template-rows:auto auto minmax(0,1fr) auto}.fig .grin{width:44vw}.fig img{width:56vw}}
 @media (max-width:699px) and (max-height:799px){.tabs button{height:64px;gap:2px}.root{gap:14px;padding-block:16px}h1{font-size:clamp(36px,min(11.4vw,6.2vh),60px)}}
@@ -337,7 +336,7 @@ h1{font-size:min(5.4vw,11vh)}
 <div class="say">
 <h1><span class="v" data-v="games"><span class="ln"><span class="w">Denys makes</span></span> <span class="ln"><span class="w">games speak</span></span> <span class="ln"><span class="w">Ukrainian</span></span></span><span class="v" data-v="kopiyka" aria-hidden="true"><span class="ln"><span class="w">Denys makes</span></span> <span class="ln"><span class="w">budgeting</span></span> <span class="ln"><span class="w">simple</span></span></span><span class="v" data-v="smak" aria-hidden="true"><span class="ln"><span class="w">Denys makes</span></span> <span class="ln"><span class="w">home cooking</span></span> <span class="ln"><span class="w">easy</span></span></span><span class="v" data-v="precedent" aria-hidden="true"><span class="ln"><span class="w">Denys makes</span></span> <span class="ln"><span class="w">decisions</span></span> <span class="ln"><span class="w">stick</span></span></span><span class="v" data-v="rozklad" aria-hidden="true"><span class="ln"><span class="w">Denys makes</span></span> <span class="ln"><span class="w">timetables</span></span> <span class="ln"><span class="w">clear</span></span></span><span class="v" data-v="idea" aria-hidden="true"><span class="ln"><span class="w">Denys makes</span></span> <span class="ln"><span class="w">your idea</span></span> <span class="ln"><span class="w">real</span></span></span></h1>
 <div class="subs"><p data-v="games">World at War, Bannerlord and RimWorld, free to download.</p><p data-v="kopiyka" aria-hidden="true">Kopiyka, an Android app that shows where your money goes.</p><p data-v="smak" aria-hidden="true">Smak, an Android recipe book that also writes the shopping list.</p><p data-v="precedent" aria-hidden="true">Precedent, a Jira app that checks new work against past decisions.</p><p data-v="rozklad" aria-hidden="true">Over 1,000 groups of my university in one quick search.</p><p data-v="idea" aria-hidden="true">You bring the idea, I deliver it designed, built and tested.</p></div>
-<a class="cta" href="#games" data-go><span class="labs"><span data-v="games">See translations</span><span data-v="kopiyka" aria-hidden="true">See Kopiyka</span><span data-v="smak" aria-hidden="true">See Smak</span><span data-v="precedent" aria-hidden="true">See Precedent</span><span data-v="rozklad" aria-hidden="true">See the timetable</span><span data-v="idea" aria-hidden="true">Message me</span></span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></a>
+<a class="cta" href="#games" data-go><span class="labs"><span data-v="games">See translations</span><span data-v="kopiyka" aria-hidden="true">See Kopiyka</span><span data-v="smak" aria-hidden="true">See Smak</span><span data-v="precedent" aria-hidden="true">See Precedent</span><span data-v="rozklad" aria-hidden="true">See the timetable</span><span data-v="idea" aria-hidden="true">Message me</span></span></a>
 </div>
 <div class="stage"><div class="face">
 <button type="button" class="eyes" aria-pressed="false" aria-label="Smile"><i></i><i></i></button>

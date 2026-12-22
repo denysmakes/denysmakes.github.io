@@ -114,7 +114,7 @@ export function render(p, site, { css, js, csp, v }) {
 <div class="say">
 <h1>${items.map((x, i) => `<span class="v" data-v="${x.id}"${i ? ' aria-hidden="true"' : ''}>${x.head.map((t, n) => `<span class="ln"><span class="w">${esc(t)}</span></span>`).join(' ')}</span>`).join('')}</h1>
 <div class="subs">${items.map((x, i) => `<p data-v="${x.id}"${i ? ' aria-hidden="true"' : ''}>${type(x.sub)}</p>`).join('')}</div>
-<a class="cta" href="#games" data-go><span class="labs">${items.map((x, i) => `<span data-v="${x.id}"${i ? ' aria-hidden="true"' : ''}>${esc(x.go)}</span>`).join('')}</span>${icon('plus')}</a>
+<a class="cta" href="#games" data-go><span class="labs">${items.map((x, i) => `<span data-v="${x.id}"${i ? ' aria-hidden="true"' : ''}>${esc(x.go)}</span>`).join('')}</span></a>
 </div>
 <div class="stage"><div class="face">
 <button type="button" class="eyes" aria-pressed="false" aria-label="${p.ui.smile}"><i></i><i></i></button>
