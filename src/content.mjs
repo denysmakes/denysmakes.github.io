@@ -110,6 +110,18 @@ export const pages = {
       text: 'The translations are free, and so is everything essential in the apps. If something of mine was useful to you, a donation gives me more time for the next one. Both links go to Ukrainian banks, so a card from abroad may not work.',
       mono: 'Donate with monobank', privat: 'Donate with Privat24',
     },
+    privacy: {
+      title: 'Privacy', path: '/privacy/', link: 'Privacy',
+      updated: '22 December 2026',
+      parts: [
+        ['This page', 'It has no accounts, no analytics and no advertising. It remembers only the tab you had open, inside your browser, until you close it. The page is hosted on GitHub Pages, and GitHub may log technical data such as your IP address.'],
+        ['The form', 'When you write to me, I receive your name if you give it, your email and your message. They are stored with Cloudflare; your IP address is not saved with them. I use them only to reply, and they are deleted automatically after 12 months. To delete them sooner, write to me.'],
+        ['Video', 'The Precedent video comes from YouTube and loads only after you press play. From then on Google\'s own rules apply.'],
+        ['My YouTube tool', 'The app “Denys makes” in Google Cloud is my own tool. Only I use it, and only for my channel @denysmakes: to upload videos and edit their titles, descriptions and pictures through the YouTube API. It doesn\'t receive data about viewers or other people, and I share nothing from it. Access can be removed at any time in the Google Account settings.'],
+        ['Contact', 'denysmakes@gmail.com'],
+      ],
+      back: 'Back to the page',
+    },
     lost: { title: 'This page isn\'t here', go: 'Go to the start' },
   },
   uk: {
@@ -185,6 +197,18 @@ export const pages = {
       title: 'Підтримай мою роботу',
       text: 'Переклади безкоштовні, як і все основне в застосунках. Якщо щось моє стало тобі в пригоді, донат дає мені більше часу на наступне.',
       mono: 'Донат у monobank', privat: 'Донат у Приват24',
+    },
+    privacy: {
+      title: 'Приватність', path: '/uk/privacy/', link: 'Приватність',
+      updated: '22 грудня 2026 року',
+      parts: [
+        ['Ця сторінка', 'Тут немає облікових записів, лічильників і реклами. Сторінка пам\'ятає лише відкриту вкладку, у твоєму браузері й поки ти його не закриєш. Вона розміщена на GitHub Pages, і GitHub може записувати технічні дані, як-от IP-адресу.'],
+        ['Форма', 'Коли ти мені пишеш, я отримую ім\'я, якщо ти його вкажеш, пошту й повідомлення. Вони зберігаються в Cloudflare, IP-адреса разом із ними не записується. Вони потрібні мені лише для відповіді й автоматично видаляються через 12 місяців. Щоб видалити раніше, напиши мені.'],
+        ['Відео', 'Відео про Precedent завантажується з YouTube лише після натискання. Далі діють правила Google.'],
+        ['Мій інструмент для YouTube', 'Застосунок «Denys makes» у Google Cloud – мій власний інструмент. Ним користуюся лише я і лише для свого каналу @denysmakes: завантажую відео й змінюю назви, описи та зображення через API YouTube. Даних про глядачів чи інших людей він не отримує, і я нікому нічого з нього не передаю. Доступ можна забрати будь-коли в налаштуваннях акаунта Google.'],
+        ['Зв\'язок', 'denysmakes@gmail.com'],
+      ],
+      back: 'До сторінки',
     },
     lost: { title: 'Такої сторінки немає', go: 'На початок' },
   },

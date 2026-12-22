@@ -193,6 +193,13 @@ figcaption{font-size:20px;line-height:28px;font-weight:600;color:#ffeae1}
 .links .btn{flex:1 1 auto;min-height:72px;font-size:22px}
 .links .i{width:28px;height:28px}
 
+.end p a{color:#fff;font-weight:700;border-radius:4px;transition:color .24s}
+.page{padding:clamp(16px,3.4vh,40px) var(--pad) 80px}
+.page main{max-width:760px;margin:clamp(40px,8vh,88px) auto 0;display:flex;flex-direction:column;align-items:flex-start;gap:40px}
+.page h1{display:block;font-size:clamp(44px,6vw,88px)}
+.page h2{font-size:28px;line-height:36px;font-weight:700;margin-bottom:8px}
+.page p{font-size:20px;line-height:32px;text-wrap:pretty}
+.page p a{font-weight:700}
 .lost{min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;padding:var(--pad);font-size:24px;font-weight:600}
 .lost svg{width:200px;transform:rotate(-90deg)}
 .lost h1{font-size:clamp(36px,6vw,88px);white-space:normal}
@@ -208,6 +215,7 @@ figcaption{font-size:20px;line-height:28px;font-weight:600;color:#ffeae1}
 .fit .round:not([aria-disabled=true]):hover{background:var(--soft)}
 .btn.main:hover{background:#ff7f50}
 .btn.quiet:hover{background:var(--ink3)}
+.end p a:hover{color:#ffb7a0}
 .btn.dark:hover{background:var(--ink2)}
 .card .btn.quiet:hover{background:#7d2c4a}
 .btn:hover .mv{transform:translate(2px,-2px)}

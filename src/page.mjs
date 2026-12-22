@@ -48,7 +48,7 @@ const ideaSheet = (v, p, x, site) => sheet('idea', 'idea', `${top(v, 'idea', p.u
 <div class="pair"><div><label class="field"><input name="name" maxlength="80" autocomplete="name" placeholder=" "><span>${type(x.form.name)}</span></label></div><div><label class="field"><input name="email" type="email" maxlength="120" autocomplete="email" required placeholder=" " aria-describedby="e-email"><span>${type(x.form.email)}</span></label><p class="err" id="e-email" aria-live="polite"></p></div></div>
 <label class="field area"><textarea name="message" maxlength="6000" required placeholder=" " aria-describedby="e-message"></textarea><span>${type(x.form.message)}</span></label>
 <p class="err" id="e-message" aria-live="polite"></p>
-<div class="end"><button class="btn main" type="submit"><span data-label>${type(x.form.send)}</span>${icon('send', 'mv')}</button><p>${type(x.form.note)}</p></div>
+<div class="end"><button class="btn main" type="submit"><span data-label>${type(x.form.send)}</span>${icon('send', 'mv')}</button><p>${type(x.form.note)} <a href="${p.privacy.path}">${p.privacy.link}</a></p></div>
 <p class="err wide" id="e-form" aria-live="assertive" data-email="${site.email}"></p>
 </form>
 <div class="done" hidden tabindex="-1"><svg class="grin" viewBox="48 44 172 168" fill="currentColor" aria-hidden="true">${MARK}</svg><p data-done-text></p><button type="button" class="btn quiet" data-again><span>${type(x.form.again)}</span></button></div>`);
@@ -59,7 +59,7 @@ const aboutSheet = (v, p, site) => sheet('about', 'about', `${top(v, 'about', p.
 
 const supportSheet = (v, p, site) => sheet('support', 'support', `${top(v, 'support', p.ui, p.support.title)}<div class="text"><p>${type(p.support.text)}</p></div><div class="fig" aria-hidden="true"><img src="${v('/media/kopiyka.svg')}" width="224" height="320" alt="" loading="lazy"></div><div class="links two"><a class="btn main" href="${site.donate.mono}" target="_blank" rel="noopener"><span>${p.support.mono}</span>${icon('out', 'mv')}</a><a class="btn main" href="${site.donate.privat}" target="_blank" rel="noopener"><span>${p.support.privat}</span>${icon('out', 'mv')}</a></div>`);
 
-const head = (p, site, { css, csp, title, robots }) => `<!doctype html>
+const head = (p, site, { css, csp, title, robots, path = p.path, paths = { en: '/', uk: '/uk/' } }) => `<!doctype html>
 <html lang="${p.lang}">
 <head>
 <meta charset="utf-8">
@@ -67,15 +67,15 @@ const head = (p, site, { css, csp, title, robots }) => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(p.description)}">
-${robots ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site.url}${p.path}">
-<link rel="alternate" hreflang="en" href="${site.url}/">
-<link rel="alternate" hreflang="uk" href="${site.url}/uk/">
-<link rel="alternate" hreflang="x-default" href="${site.url}/">`}
+${robots ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site.url}${path}">
+<link rel="alternate" hreflang="en" href="${site.url}${paths.en}">
+<link rel="alternate" hreflang="uk" href="${site.url}${paths.uk}">
+<link rel="alternate" hreflang="x-default" href="${site.url}${paths.en}">`}
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Denys makes">
 <meta property="og:title" content="Denys makes">
 <meta property="og:description" content="${esc(p.description)}">
-<meta property="og:url" content="${site.url}${p.path}">
+<meta property="og:url" content="${site.url}${path}">
 <meta property="og:image" content="${site.url}/og-${p.lang}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -140,6 +140,21 @@ export function lost(p, site, { css, csp }) {
 </head>
 <body>
 <main class="lost"><svg viewBox="48 44 172 168" fill="currentColor" aria-hidden="true">${MARK}</svg><h1>${p.lost.title}</h1><p lang="uk">Такої сторінки немає</p><div class="actions"><a class="btn dark" href="/"><span>${p.lost.go}</span></a><a class="btn dark" href="/uk/" lang="uk"><span>На початок</span></a></div></main>
+</body>
+</html>
+`;
+}
+
+export function privacy(p, site, { css, csp, paths }) {
+  const x = p.privacy;
+  const mail = (t) => type(t).replace(site.email, `<a href="mailto:${site.email}">${site.email}</a>`);
+  return `${head(p, site, { css, csp, title: `${x.title} – Denys makes`, path: x.path, paths })}
+</head>
+<body>
+<div class="page">
+<header class="bar"><a class="logo" href="${p.path}" aria-label="${p.ui.home}">${logo}</a><div class="side"><a class="chip lang" href="${paths[p.other.lang]}" hreflang="${p.other.lang}" lang="${p.other.lang}" aria-label="${p.other.name} – ${p.other.label}">${p.other.name}</a></div></header>
+<main><h1>${x.title}</h1>${x.parts.map(([h, t]) => `<section><h2>${type(h)}</h2><p>${mail(t)}</p></section>`).join('')}<p class="date">${type(x.updated)}</p><a class="btn dark" href="${p.path}"><span>${x.back}</span></a></main>
+</div>
 </body>
 </html>
 `;
