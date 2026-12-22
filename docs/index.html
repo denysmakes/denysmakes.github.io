@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-wb2pIb3R49/9W2iubEsfJhMx/4qjS5+qJTmSYbl5k4Y='; connect-src https://www.steppe.workers.dev; form-action https://www.steppe.workers.dev; frame-src https://www.youtube-nocookie.com; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-Up8TNF7wiOEorw6j4IovD5hofYn7ukEDGWqZ+7y0qOI='; connect-src https://www.steppe.workers.dev; form-action https://www.steppe.workers.dev; frame-src https://www.youtube-nocookie.com; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Denys makes – games in Ukrainian, apps, your idea</title>
 <meta name="description" content="Denys makes games speak Ukrainian, builds Android apps and turns ideas into finished products.">
@@ -26,647 +26,422 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:Madefor;src:url(/fonts/latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
-@font-face{font-family:Madefor;src:url(/fonts/cyrillic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
-@font-face{font-family:Madefor;src:url(/fonts/cyrillic-ext.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+20B4}
-@view-transition{navigation:auto}
-::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.36s}
-:root{--hot:#ff5a1f;--ink:#2a0614;--ink2:#4d1229;--ink3:#66203b;--soft:#ffd8c7;--out:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.25,.5,1);--pad:clamp(20px,4.5vw,96px)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--hot);-webkit-text-size-adjust:100%;scrollbar-width:none}
-body{margin:0;background:var(--hot);color:var(--ink);font:500 20px/28px Madefor,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-::-webkit-scrollbar{display:none}
-h1,h2,h3,p,ul,figure{margin:0;padding:0}
-ul{list-style:none}
-img,svg{display:block}
-button,input,textarea{font:inherit;color:inherit}
-button{border:0;padding:0;background:none;cursor:pointer}
-a{color:inherit}
-.i{flex:none;width:24px;height:24px}
-:focus-visible{outline:4px solid #fff;outline-offset:4px}
-[hidden]{display:none!important}
-.root{min-height:100vh;min-height:100svh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(16px,3.2vh,40px);padding:clamp(16px,3.4vh,40px) var(--pad);overflow:hidden}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:block;border-radius:12px}
-.logo svg{height:clamp(44px,7vh,72px);overflow:visible}
-.logo-m{transition:transform .5s var(--spring);transform-origin:132px 128px}
-.side{display:flex;gap:12px}
-.chip{display:flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 24px;border-radius:28px;background:var(--soft);font-size:18px;line-height:24px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .24s}
-.chip.only{width:56px;padding:0}
-.chip:active .i,.chip:active span{transform:scale(.92)}
-.chip .i,.chip span{transition:transform .24s}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);align-items:center;gap:32px;min-height:0}
-.say{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(16px,3vh,32px);min-width:0}
-h1{display:grid;font-size:clamp(40px,min(6.1vw,11.5vh),136px);line-height:1.04;letter-spacing:-.03em;font-weight:700;white-space:nowrap}
-h1 .v{grid-area:1/1;pointer-events:none}
-.ln{display:block;overflow:hidden;padding:.08em .06em .22em 0;margin:-.08em 0 -.22em}
-.ln:nth-child(3){color:#fff}
-.w{display:block;transition:transform .56s var(--out),opacity .28s;transition-delay:calc(var(--n,0)*.05s + .1s)}
-h1 .past .w,h1 .next .w,.labs .past,.labs .next{transition-duration:.24s,.12s;transition-delay:0s}
-.ln:nth-child(2){--n:1}.ln:nth-child(3){--n:2}
-.subs{display:grid;max-width:min(34ch,100%);font-size:clamp(20px,1.5vw,28px);line-height:1.4;font-weight:600}
-.subs p{grid-area:1/1;transition:opacity .28s .1s,transform .56s var(--out) .1s;text-wrap:balance}
-.subs .past,.subs .next{transition:opacity .1s,transform .1s}
-[data-v].past .w,[data-v].past.obj{pointer-events:none}
-h1 .past .w,.labs .past{transform:translateY(-132%);opacity:0}
-h1 .next .w,.labs .next{transform:translateY(132%);opacity:0}
-.ln:first-child .w,h1 .past .ln:first-child .w,h1 .next .ln:first-child .w{transition:none;transform:none}
-.subs .past{transform:translateY(-16px);opacity:0}.subs .next{transform:translateY(16px);opacity:0}
-.cta{display:flex;align-items:center;gap:16px;height:clamp(56px,7.6vh,72px);padding:0 36px;border-radius:36px;background:var(--ink);color:#fff;font-size:22px;line-height:32px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .24s}
-.labs{display:grid;height:32px;overflow:hidden;width:var(--lw,auto);transition:width .48s var(--out),transform .24s}
-.cta:active .labs{transform:scale(.97)}
-.labs span{grid-area:1/1;justify-self:start;transition:transform .5s var(--out),opacity .24s}
-.stage{container-type:size;height:100%;min-height:0;display:grid;place-items:center}
-.face{--u:round(down,min(100cqw/180,100cqh/160,6px),.125px);position:relative;width:calc(var(--u)*168);height:calc(var(--u)*160);touch-action:pan-y;transition:transform .64s var(--spring)}
-.eyes{position:absolute;left:calc(var(--u)*-4);top:calc(var(--u)*20);width:calc(var(--u)*48);height:calc(var(--u)*120);border-radius:calc(var(--u)*24)}
-.eyes i{position:absolute;left:calc(var(--u)*4);width:calc(var(--u)*40);height:calc(var(--u)*40);border-radius:50%;background:var(--ink);transition:background .24s,transform .3s var(--spring)}
-.eyes i:first-child{top:calc(var(--u)*4)}.eyes i:last-child{bottom:calc(var(--u)*4)}
-.dee{position:absolute;left:calc(var(--u)*56);top:0;width:calc(var(--u)*112);height:100%;border-radius:var(--dr)}
-.dee,.glass{--dr:10.71% 71.43% 71.43% 10.71%/7.5% 50% 50% 7.5%}
-.glass{position:absolute;inset:0;overflow:hidden;border-radius:var(--dr);background:var(--ink);transition:background .24s;transform:translateZ(0)}
-.hole{position:absolute;left:35.71%;top:25%;width:35.71%;height:50%;border-radius:0 100% 100% 0/0 50% 50% 0;background:var(--hot);transform:scale(0);transform-origin:0 50%;transition:transform .56s var(--spring)}
-.scr{position:absolute;left:12.5%;top:14%;width:64.3%;height:96%;border-radius:calc(var(--u)*7);overflow:hidden;transition:transform .6s var(--out)}
-.scr img{width:100%;height:100%;object-fit:cover;object-position:0 0}
-.scr.past,.scr.next{transform:translateY(104%)}
-.obj{position:absolute;left:calc(var(--u)*52);top:calc(var(--u)*62);width:calc(var(--u)*62);height:auto;transform-origin:45% 50%;transition:transform .64s var(--spring),opacity .24s;pointer-events:none}
-.obj.past{transform:translateX(-70%) rotate(-140deg) scale(.5);opacity:0}.obj.next{transform:translateX(70%) rotate(140deg) scale(.5);opacity:0}
-.root[data-pick=idea] .hole,.smile .hole{transform:none}
-.smile .face{transform:rotate(90deg) scale(.88)}
-.smile .scr{transform:translateY(104%)}
-.smile .obj{transform:scale(0) rotate(-90deg);opacity:0}
-.tabs{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.tabs button{display:flex;align-items:center;justify-content:center;gap:12px;height:clamp(64px,8.6vh,80px);padding:0 8px;border-radius:24px;background:var(--soft);font-size:22px;line-height:28px;font-weight:700;white-space:nowrap;transition:background .24s}
-.tabs button>*{position:relative;z-index:2;transition:color .12s,transform .24s}
-.tabs button:active>*{transform:scale(.94)}
-.tabs .i{width:28px;height:28px}
-.tabs [aria-pressed=true]{color:#fff;cursor:default}
-.tabs [aria-pressed=true]>*{transition:color .1s .06s,transform .24s}
-.tabs:not(.live) [aria-pressed=true]{background:var(--ink)}
-.pill{position:absolute;z-index:1;left:0;top:0;border-radius:24px;background:var(--ink);opacity:0;pointer-events:none}
-.live .pill{opacity:1}
-.live [aria-pressed=true]{background:var(--ink);transition:background 0s .32s}
-.move .pill{transition:transform .44s cubic-bezier(.3,1.1,.4,1)}
-.sheet{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ink);color:#fff;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
-.sheet::backdrop{background:none}
-.in{min-height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto minmax(0,1fr);gap:clamp(24px,4vh,48px) clamp(32px,5vw,96px);padding:clamp(16px,3.4vh,40px) var(--pad) clamp(24px,4vh,48px)}
-.top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.top h2{display:flex;align-items:center;gap:20px;min-width:0;font-size:clamp(28px,min(3.4vw,6.4vh),56px);line-height:1.12;letter-spacing:-.02em;font-weight:700}
-.top img{flex:none;width:clamp(56px,8.4vh,80px);height:clamp(56px,8.4vh,80px);object-fit:cover}
-.top .sm{flex:none;width:clamp(56px,8.4vh,80px);height:auto;color:var(--hot)}
-.round{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink2);color:#fff;transition:background .24s,opacity .24s}
-.round .i{width:28px;height:28px;transition:transform .3s var(--spring)}
-.round:active .i{transform:scale(.86)}
-.round[aria-disabled=true]{opacity:.4;cursor:default}
-@media (min-width:900px){
-.work .in,.idea .in{grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);row-gap:clamp(20px,3vh,32px)}
-.work .top,.idea .top{display:contents}
-.work .top h2,.idea .top h2{grid-area:2/1;font-size:clamp(40px,min(4.4vw,8vh),84px)}
-.work .top h2 img,.idea .top .sm{width:clamp(72px,11vh,120px);height:auto;aspect-ratio:1}
-.work .big,.idea .big{position:absolute;top:clamp(16px,3.4vh,40px);right:var(--pad)}
-.work .text,.idea .text{grid-area:3/1;align-self:start}
-.work .slides,.idea .form,.idea .done{grid-area:1/2/-1/3;margin-top:64px}
-}
-.text{align-self:center;display:flex;flex-direction:column;gap:24px;color:#ffeae1;font-size:clamp(20px,1.45vw,26px);line-height:1.5;text-wrap:pretty}
-.actions,.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
-.btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:12px 28px;border-radius:32px;font-size:20px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;transition:background .24s}
-.btn.main{background:var(--hot);color:var(--ink)}
-.btn.quiet{background:var(--ink2);color:#fff}
-.btn.dark{background:var(--ink);color:#fff}
-.btn .mv{transition:transform .3s var(--spring)}
-.btn:active span{transform:scale(.97)}
-.slides{position:relative;min-width:0}
-.track{display:flex;gap:24px;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px}
-.track:focus-visible{outline-offset:0}
-.track li{flex:none;scroll-snap-align:start}
-figure{display:flex;flex-direction:column;gap:16px}
-.track img{border-radius:24px;background:var(--ink2)}
-figcaption{font-size:20px;line-height:28px;font-weight:600;color:#ffeae1}
-.arrows{display:flex;gap:12px}
-.work .slides{align-self:center;margin-right:calc(var(--pad)*-1)}
-.work .track{--h:clamp(280px,92vh - 236px,1200px);padding-right:var(--pad);border-radius:0}
-.work .track li{width:calc(var(--h)*var(--r))}
-.work .track img{width:100%;height:auto;border-radius:clamp(20px,3.2vh,32px)}
-.work .arrows{margin-top:24px}
-.precedent .track{--h:clamp(280px,84vh - 200px,1100px)}
-.precedent .track li{width:min(calc(var(--h)*var(--r)),calc(100% - var(--pad)))}
-.precedent .track img,.rozklad .track li:last-child img{border-radius:24px}
-.pic{display:block;width:100%;border-radius:inherit;cursor:zoom-in}
-.pic:focus-visible{outline-offset:-8px;outline-color:var(--hot)}
-.pic img{transition:filter .24s}
-.zoom{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:var(--ink);color:#fff;overflow:hidden}
-.zoom::backdrop{background:none}
-.zoom[open]{display:grid;place-items:center}
-.zoom img{max-width:calc(100vw - 192px);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);width:auto;height:auto;border-radius:clamp(20px,4.4vh,44px);cursor:zoom-out;touch-action:pan-y}
-.zoom .round{position:absolute}
-.zoom [data-unzoom]{top:24px;right:24px}
-.zoom [data-turn]{top:calc(50% - 28px);left:24px}
-.zoom [data-turn="1"]{left:auto;right:24px}
-.video{position:relative;display:block;width:100%;border-radius:24px}
-.disc{position:absolute;right:32px;bottom:32px;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--ink);color:#fff;transition:background .24s}
-.disc .i{width:44px;height:44px;margin-left:6px}
-.track iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:24px;background:#000}
-.games .in{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr)}
-.lead{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;font-size:clamp(20px,1.45vw,26px);line-height:1.5;color:#ffeae1}
-.lead p{text-wrap:balance}
-.lead .actions{margin:0;flex:none}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.2vw,40px);align-self:center}
-.card{display:flex;flex-direction:column;border-radius:32px;background:#3d0c20;overflow:hidden}
-.card .body{flex:1;display:flex;flex-direction:column;gap:12px;padding:28px}
-.card h3{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
-.card p{color:#ffeae1;text-wrap:pretty}
-.card .actions{margin-top:auto;padding-top:12px;gap:12px}
-.card .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr))}
-.card .btn{min-height:56px;padding:12px 8px;gap:8px;font-size:18px}
-.card .btn .i{width:20px;height:20px}
-@media (min-width:1500px){.card .btn{font-size:20px;gap:12px}.card .btn .i{width:24px;height:24px}}
-.card .btn.quiet{background:var(--ink3)}
-.fit .track{gap:0;border-radius:32px}
-.fit .track li{width:100%}
-.fit .track img{width:100%;height:auto;border-radius:0}
-.fit .arrows{position:absolute;right:16px;bottom:16px}
-.fit .round{background:#fff;color:var(--ink);width:48px;height:48px}
-.fit .round[aria-disabled=true]{opacity:0;pointer-events:none}
-.form,.done{align-self:center;display:flex;flex-direction:column;gap:16px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{position:relative;display:block}
-.field input,.field textarea{display:block;width:100%;height:72px;padding:30px 24px 10px;border:0;border-radius:24px;background:#fff;color:var(--ink);font-size:20px;line-height:28px;font-weight:600;outline:0;transition:box-shadow .2s,background .24s}
-.field textarea{height:clamp(176px,38vh,560px);padding:44px 24px 20px;resize:none;scrollbar-width:none}
-.field span{position:absolute;left:24px;top:22px;color:#6b4252;font-weight:600;transform-origin:0 0;transition:transform .2s var(--out);pointer-events:none}
-.field :focus+span,.field :not(:placeholder-shown)+span{transform:translateY(-14px) scale(.8)}
-.field :focus{box-shadow:0 0 0 4px var(--hot)}
-.field [aria-invalid=true]{box-shadow:0 0 0 4px #ffb7a0}
-.err{min-height:0;color:#ffb7a0;font-weight:600}
-.err:empty{display:none}
-.trap{position:absolute;left:-9999px}
-.end{display:flex;align-items:center;gap:24px;margin-top:12px}
-.end .btn{flex:none}
-.end p{font-size:18px;line-height:26px;color:#ffeae1}
-.done{align-items:flex-start;gap:24px;font-size:clamp(28px,2.6vw,44px);line-height:1.2;font-weight:700;outline:0;overflow-wrap:anywhere}
-.grin{width:clamp(120px,24vh,220px);color:var(--hot);transform:rotate(90deg);margin-bottom:8px}
-.about .in,.support .in{grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto minmax(0,1fr) auto}
-.about .text,.support .text{font-size:clamp(24px,min(2.3vw,4.6vh),44px);line-height:1.4;font-weight:600;color:#fff;letter-spacing:-.01em}
-.links{grid-column:1/-1}
-.fig{display:grid;place-items:center;min-height:0}
-.fig .grin{width:min(24vw,44vh);margin:0}
-.fig img{width:min(100%,60vh);height:auto;max-height:56vh;aspect-ratio:1;object-fit:cover}
-.links .btn{flex:1 1 auto;min-height:72px;font-size:22px}
-.links .i{width:28px;height:28px}
-.end p a{color:#fff;font-weight:700;border-radius:4px;transition:color .24s}
-.page{padding:clamp(16px,3.4vh,40px) var(--pad) 80px}
-.page main{max-width:760px;margin:clamp(40px,8vh,88px) auto 0;display:flex;flex-direction:column;align-items:flex-start;gap:40px}
-.page h1{display:block;font-size:clamp(44px,6vw,88px)}
-.page h2{font-size:28px;line-height:36px;font-weight:700;margin-bottom:8px}
-.page p{font-size:20px;line-height:32px;text-wrap:pretty}
-.page p a{font-weight:700}
-.lost{min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;padding:var(--pad);font-size:24px;font-weight:600}
-.lost svg{width:200px;transform:rotate(-90deg)}
-.lost h1{font-size:clamp(36px,6vw,88px);white-space:normal}
-@media (hover:hover){
-.chip:hover,.tabs button:not([aria-pressed=true]):hover{background:#fff}
-.logo:hover .logo-m{transform:rotate(90deg)}
-.cta:hover,.root:not(.smile) .dee:hover .glass,.root:not(.smile) .eyes:hover i{background:var(--ink2)}
-.dee:hover .obj:not(.past):not(.next){transform:rotate(-8deg)}
-.round:not([aria-disabled=true]):hover{background:var(--ink3)}
-.big:hover .i{transform:rotate(90deg)}
-.fit .round:not([aria-disabled=true]):hover{background:var(--soft)}
-.btn.main:hover{background:#ff7f50}
-.btn.quiet:hover{background:var(--ink3)}
-.end p a:hover{color:#ffb7a0}
-.btn.dark:hover{background:var(--ink2)}
-.card .btn.quiet:hover{background:#7d2c4a}
-.btn:hover .mv{transform:translate(2px,-2px)}
-.pic:hover img{filter:brightness(1.12)}
-.video:hover .disc{background:var(--ink3)}
-.field input:hover:not(:focus),.field textarea:hover:not(:focus){background:#fff1ea}
-}
-@media (min-width:1180px) and (max-height:860px){.games .in{gap:20px}.fit .track img{aspect-ratio:2.2;object-fit:cover;object-position:0 30%}.card .body{padding:20px 24px;gap:8px}.card h3{font-size:24px;line-height:32px}.card p{font-size:18px;line-height:26px}.card .btn{min-height:48px;padding:8px 10px;gap:8px;font-size:18px}.card .btn .i{width:20px;height:20px}.card .actions{padding-top:8px}}
-@media (min-width:900px){.about .top h2>*:first-child,.support .top h2>*:first-child{display:none}}
-@media (max-width:1399px){.tabs{gap:12px}.tabs button{font-size:20px;gap:10px}.chip.wide{display:none}}
-@media (max-width:1179px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{border-radius:28px}.tabs button{flex-direction:column;gap:4px;height:84px;font-size:18px;line-height:24px}}
-@media (max-width:899px){
-.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:clamp(16px,3vh,32px)}
-h1{font-size:clamp(38px,min(11.8vw,6.6vh),88px)}
-.face{--u:round(down,min(100cqw/180,100cqh/160),.125px)}
-.in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-content:start}
-.text{align-self:start}
-.work .track{--h:min(64vh,600px)}
-.precedent .track li,.rozklad .track li:last-child{width:calc(100% - var(--pad))}
-.rozklad .track li:last-child{width:calc(150% - var(--pad))}
-.about .in,.support .in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;align-content:stretch}
-.fig{display:none}
-.card:nth-child(3):last-child{grid-column:1/-1}
-.games .in{grid-template-rows:auto}
-}
-@media (max-width:699px){
-body{font-size:18px;line-height:26px}
-.cards{grid-template-columns:minmax(0,1fr)}
-.lead{flex-direction:column;align-items:stretch}
-.side{gap:8px}
-.chip{height:48px;border-radius:24px;padding:0 14px;font-size:17px}
-.chip:not(.lang){width:48px;padding:0}
-.chip:not(.lang) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.logo svg{height:44px}
-.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tabs button{height:72px;border-radius:20px;font-size:16px;line-height:20px;padding:0 4px}
-.tabs .i{width:26px;height:26px}
-.pill{border-radius:20px}
-.subs{font-size:18px;line-height:26px}
-.cta{font-size:20px;padding:0 32px}
-.actions .btn,.links .btn{flex:1 1 100%}
-.top h2{gap:12px}
-.pair{grid-template-columns:1fr}
-.end{flex-direction:column;align-items:stretch;gap:16px}
-.card .body{padding:24px}
-.disc{width:72px;height:72px;right:16px;bottom:16px}
-.disc .i{width:32px;height:32px;margin-left:4px}
-.track{gap:16px}
-.links .btn{min-height:64px;font-size:20px}
-}
-@media (max-width:359px) and (max-height:639px){.tabs .i{display:none}.tabs button{height:48px!important}.subs{font-size:17px;line-height:22px}.root{gap:12px;padding-block:12px}.hero{gap:10px}}
-@media (max-width:359px){.tabs button{font-size:14px}.chip{height:44px}.chip:not(.lang){width:44px}.side{gap:6px}.chip.lang{padding:0 12px}.top h2{font-size:24px}.card .btn{flex:1 1 100%!important}.logo svg{height:36px}.btn,.links .btn{font-size:17px;padding:12px 16px}.cta{font-size:18px;padding:0 24px}}
-@media (max-width:899px) and (max-height:859px){.hero{gap:16px}.say{gap:12px}.cta{height:52px;font-size:19px}}
-@media (min-width:700px) and (max-width:899px) and (min-height:1000px){.fig{display:grid}.about .in,.support .in{grid-template-rows:auto auto minmax(0,1fr) auto}.fig .grin{width:44vw}.fig img{width:56vw}}
-@media (max-width:699px) and (max-height:799px){.tabs button{height:64px;gap:2px}.root{gap:14px;padding-block:16px}h1{font-size:clamp(36px,min(11.4vw,6.2vh),60px)}}
-@media (max-width:699px){.zoom img{max-width:100vw;max-height:100dvh;border-radius:0}.zoom [data-turn]{top:auto;bottom:24px}.zoom .round{background:var(--ink)}}
-@media (max-height:480px) and (min-width:600px){
-.root{gap:10px;padding-block:10px}
-.hero{grid-template-columns:minmax(0,1fr) minmax(0,40%);grid-template-rows:minmax(0,1fr)}
-.subs{display:none}.logo svg{height:40px}.chip{height:48px}.chip.only{width:48px}
-h1{font-size:min(5.4vw,11vh)}
-.say{gap:10px}.cta{height:48px}
-.tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.tabs button{height:48px;flex-direction:row;font-size:16px;border-radius:16px}.tabs .i{display:none}.pill{border-radius:16px}
-}
-@keyframes rise{from{transform:translateY(132%)}}
-@keyframes fade{from{opacity:0}}
-@keyframes pop{from{transform:scale(0)}}
-@keyframes grow{from{opacity:0;transform:translateX(16%) scale(.8)}}
-@keyframes come{from{opacity:0;transform:translateY(20px)}}
-@keyframes roll{from{opacity:0;transform:translateX(70%) rotate(140deg) scale(.5)}}
-@keyframes slide{from{transform:translateY(104%)}}
-.first .bar,.first .tabs,.first .subs,.first .cta{animation:fade .6s .2s backwards}
-.first h1 .ln{animation:none}
-.first h1 .v:first-child .w{animation:rise .72s var(--out) backwards;animation-delay:calc(var(--n,0)*.08s + .06s)}
-.first .eyes i{animation:pop .5s .1s var(--spring) backwards}.first .eyes i+i{animation-delay:.18s}
-.first .glass{animation:grow .64s var(--out) backwards}
-.first .scr:not(.next){animation:slide .72s .3s var(--out) backwards}
-.first .obj:not(.next){animation:roll .7s .6s var(--spring) backwards}
-.sheet.show .top,.sheet.show .top h2,.sheet.show .text>*,.sheet.show .lead,.sheet.show .card,.sheet.show .slides,.sheet.show .links,.sheet.show .form,.sheet.show .fig{animation:come .5s var(--out) .16s backwards}
-.sheet.show .text>*+*,.sheet.show .card:nth-child(2),.sheet.show .slides{animation-delay:.22s}
-.sheet.show .text>*+*+*,.sheet.show .card:nth-child(3),.sheet.show .links,.sheet.show .form{animation-delay:.28s}
-.done{animation:come .5s var(--out)}.done .grin,.show .fig .grin{animation:grin .7s .1s var(--spring) backwards}
-@keyframes grin{from{transform:rotate(0) scale(.6)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+<style>@font-face { font-family: Madefor; src: url(/fonts/latin.woff2) format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; } @font-face { font-family: Madefor; src: url(/fonts/cyrillic.woff2) format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116; } @font-face { font-family: Madefor; src: url(/fonts/cyrillic-ext.woff2) format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+20B4; } @view-transition { navigation: auto; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--slow); } :root { --hot: #ff5a1f; --hot-2: #ff7f50; --hot-3: #ff9a73; --ink: #2a0614; --ink-1: #3d0c20; --ink-2: #4d1229; --ink-3: #66203b; --ink-4: #7d2c4a; --ink-5: #93385a; --soft: #ffd8c7; --soft-2: #ffc4ab; --pale: #ffeae1; --alert: #ffb7a0; --hint: #6b4252; --fast: 0.12s; --base: 0.24s; --slow: 0.4s; --ease: cubic-bezier(0.2, 0.8, 0.2, 1); --cols: 6; --gap: 16px; --edge: round(clamp(20px, 4.5vw, 96px), 4px); --gaps: calc((var(--cols) - 1) * var(--gap)); --col: round(down, (100vw - 2 * var(--edge) - var(--gaps)) / var(--cols), 4px); --wide: calc(var(--cols) * var(--col) + var(--gaps)); --pad: round(down, (100vw - var(--wide)) / 2, 1px); --half: calc(3 * var(--col) + 2 * var(--gap)); --rim: round(clamp(16px, 3.4vh, 40px), 4px); --split: round(clamp(32px, 5vw, 96px), 4px); --left: round((var(--wide) - var(--split)) * 5 / 12, 4px); --right: calc(var(--wide) - var(--split) - var(--left)); --card-gap: 40px; --card: calc((var(--wide) - 2 * var(--card-gap)) / 3); --text: round(clamp(20px, 1.45vw, 24px), 4px); --title: round(clamp(28px, min(3.4vw, 6.4vh), 56px), 4px); --thumb: round(clamp(56px, 8.4vh, 80px), 4px); } * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; } html { background: var(--hot); -webkit-text-size-adjust: 100%; scrollbar-width: none; } body { margin: 0; background: var(--hot); color: var(--ink); font: 500 20px/28px Madefor, system-ui, sans-serif; -webkit-font-smoothing: antialiased; } ::-webkit-scrollbar { display: none; } h1, h2, h3, p, ul, figure { margin: 0; padding: 0; } ul { list-style: none; } img, svg { display: block; } button, input, textarea { font: inherit; color: inherit; } button { border: 0; padding: 0; background: none; cursor: pointer; } a { color: inherit; } .i { flex: none; width: 24px; height: 24px; } :focus-visible { outline: 4px solid #fff; outline-offset: 4px; } [hidden] { display: none !important; } .root { height: round(down, 100svh, 4px); display: grid; grid-template: auto minmax(0, 1fr) auto / var(--wide); gap: round(clamp(16px, 3.2vh, 40px), 4px); padding: var(--rim) var(--pad); overflow: hidden; } .bar { width: var(--wide); display: flex; align-items: center; justify-content: space-between; gap: 12px; } .logo { display: block; border-radius: 12px; transition: color var(--base); } .logo svg { height: round(clamp(44px, 7vh, 72px), 4px); aspect-ratio: 3; } .side { display: flex; gap: 12px; } .chip { display: flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 24px; border-radius: 28px; background: var(--soft); font-size: 18px; line-height: 24px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background var(--base); } .chip.only { width: 56px; padding: 0; } .hero { display: grid; grid-template-columns: var(--half) var(--half); gap: var(--gap); align-items: center; min-height: 0; } .say { display: flex; flex-direction: column; align-items: flex-start; gap: round(clamp(16px, 3vh, 32px), 4px); min-width: 0; } h1 { display: grid; font-size: round(down, clamp(40px, min(6.1vw, 11.5vh), 136px), 4px); line-height: round(1.04em, 4px); letter-spacing: -0.03em; font-weight: 700; white-space: nowrap; } h1 .v { grid-area: 1 / 1; pointer-events: none; } .ln { display: block; } .ln:nth-child(3) { color: #fff; } .subs { display: grid; max-width: min(round(34ch, 4px), 100%); font-size: round(clamp(20px, 1.5vw, 28px), 4px); line-height: round(1.4em, 4px); font-weight: 600; } .subs p { grid-area: 1 / 1; text-wrap: balance; } .cta { display: flex; align-items: center; height: round(clamp(56px, 7.6vh, 72px), 4px); padding: 0 36px; border-radius: 36px; background: var(--ink); color: #fff; font-size: 22px; line-height: 32px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background var(--base); } .labs { display: grid; height: 32px; overflow: hidden; width: var(--lw, auto); transition: width var(--slow) var(--ease); } .labs span { grid-area: 1 / 1; justify-self: start; } .ln, .subs p, .labs span { transition: opacity var(--base) var(--fast); } .past .ln, .next .ln, .subs .past, .subs .next, .labs .past, .labs .next { opacity: 0; transition: opacity var(--fast); } h1 .ln:first-child { transition: none; } .stage { container-type: size; height: 100%; min-height: 0; display: grid; justify-items: end; align-items: center; } .face { --u: round(down, min(100cqw / 168, 100cqh / 160, 6px), 0.125px); position: relative; width: calc(168 * var(--u)); height: calc(160 * var(--u)); touch-action: pan-y; } .eyes i { position: absolute; left: 0; top: calc(24 * var(--u)); width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; background: var(--ink); } .eyes i + i { top: calc(96 * var(--u)); } .dee, .glass { border-radius: calc(12 * var(--u)) calc(80 * var(--u)) calc(80 * var(--u)) calc(12 * var(--u)); } .dee { position: absolute; left: calc(56 * var(--u)); top: 0; width: calc(112 * var(--u)); height: 100%; } .glass { position: absolute; inset: 0; overflow: hidden; background: var(--ink); transition: background var(--base); isolation: isolate; } .hole { position: absolute; left: calc(40 * var(--u)); top: calc(40 * var(--u)); width: calc(40 * var(--u)); height: calc(80 * var(--u)); border-radius: 0 calc(40 * var(--u)) calc(40 * var(--u)) 0; background: var(--hot); opacity: 0; transition: opacity var(--base); } .root[data-pick='idea'] .hole { opacity: 1; } .scr { position: absolute; left: calc(16 * var(--u)); top: calc(24 * var(--u)); width: calc(72 * var(--u)); height: calc(152 * var(--u)); border-radius: calc(8 * var(--u)); overflow: hidden; transition: opacity var(--base); } .scr img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; } .obj { position: absolute; left: calc(48 * var(--u)); top: calc(64 * var(--u)); width: calc(64 * var(--u)); height: calc(88 * var(--u)); object-fit: contain; transition: opacity var(--base); pointer-events: none; } .scr.past, .scr.next, .obj.past, .obj.next { opacity: 0; } .tabs { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(var(--cols), var(--col)); gap: var(--gap); } .tabs button { display: flex; align-items: center; justify-content: center; gap: 12px; height: round(clamp(64px, 8.6vh, 80px), 4px); border-radius: 24px; background: var(--soft); font-size: 22px; line-height: 28px; font-weight: 700; white-space: nowrap; transition: background var(--base); } .tabs button > * { position: relative; z-index: 2; transition: color var(--fast); } .tabs .i { width: 28px; height: 28px; } .tabs [aria-pressed='true'] { color: #fff; cursor: default; } .tabs:not(.live) [aria-pressed='true'] { background: var(--ink); } .pill { position: absolute; z-index: 1; left: 0; top: 0; border-radius: 24px; background: var(--ink); opacity: 0; pointer-events: none; } .live .pill { opacity: 1; } .live [aria-pressed='true'] { background: var(--ink); transition: background 0s var(--slow); } .move .pill { transition: transform var(--slow) var(--ease); } .sheet { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ink); color: #fff; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; } .sheet::backdrop, .zoom::backdrop { background: none; } .in { min-height: round(down, 100dvh, 4px); display: grid; grid-template: auto minmax(0, 1fr) / var(--left) var(--right); gap: round(clamp(24px, 4vh, 48px), 4px) var(--split); padding: var(--rim) var(--pad) round(clamp(24px, 4vh, 48px), 4px); } .top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; } .top h2 { display: flex; align-items: center; gap: 20px; min-width: 0; font-size: var(--title); line-height: round(1.12em, 4px); letter-spacing: -0.02em; font-weight: 700; } .top img { flex: none; width: var(--thumb); height: var(--thumb); object-fit: cover; } .top .sm { flex: none; width: 63px; height: 60px; color: var(--hot); } .round { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--ink-2); color: #fff; transition: background var(--base), opacity var(--base); } .round .i { width: 28px; height: 28px; } .round[aria-disabled='true'] { opacity: 0.4; cursor: default; } .text { align-self: center; display: flex; flex-direction: column; gap: 24px; color: var(--pale); font-size: var(--text); line-height: round(1.5em, 4px); text-wrap: pretty; } .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; } .btn { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; padding: 12px 28px; border-radius: 32px; font-size: 20px; line-height: 24px; font-weight: 700; text-align: center; text-decoration: none; transition: background var(--base); } .btn.main { background: var(--hot); color: var(--ink); } .btn.quiet { background: var(--ink-2); color: #fff; } .btn.dark { background: var(--ink); color: #fff; } .slides { position: relative; min-width: 0; } .track { display: flex; gap: 24px; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 24px; } .track:focus-visible { outline-offset: 0; } .track li { flex: none; width: var(--w); scroll-snap-align: start; } .track img { width: var(--w); height: round(var(--w) / var(--r), 2px); object-fit: cover; border-radius: inherit; background: var(--ink-2); } .track iframe { display: block; width: var(--w); height: round(var(--w) * 9 / 16, 2px); border: 0; border-radius: 24px; background: #000; } figure { display: flex; flex-direction: column; gap: 16px; } figcaption { font-size: 20px; line-height: 28px; font-weight: 600; color: var(--pale); } .arrows { display: flex; gap: 12px; } .pic, .video { position: relative; display: block; width: 100%; border-radius: 24px; } .pic { cursor: zoom-in; } .pic:focus-visible { outline-offset: -8px; outline-color: var(--hot); } .pic img { transition: filter var(--base); } .disc { position: absolute; right: 32px; bottom: 32px; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--ink); color: #fff; transition: background var(--base); } .disc .i { width: 44px; height: 44px; margin-left: 6px; } .work .slides { align-self: center; width: calc(var(--right) + var(--pad)); } .work .track { --h: round(clamp(280px, 92vh - 236px, 1200px), 4px); padding-right: var(--pad); border-radius: 0; } .work .track li { --w: round(var(--h) * var(--r), 2px); } .work .pic { border-radius: round(clamp(20px, 3.2vh, 32px), 4px); } .work .arrows { margin-top: 24px; } .precedent .track { --h: round(clamp(280px, 84vh - 200px, 1100px), 4px); } .precedent .track li { --w: min(round(var(--h) * var(--r), 2px), var(--right) - var(--pad)); } .precedent .pic, .rozklad .track li:last-child .pic { border-radius: 24px; } .zoom { position: fixed; inset: 0; width: 100%; height: round(down, 100dvh, 2px); max-width: none; max-height: none; padding: 0; border: 0; background: var(--ink); color: #fff; overflow: hidden; } .zoom[open] { display: grid; place-items: center; } .zoom img { --w: round(down, min(var(--max), 100vw - 192px, (100dvh - 48px) * var(--r)), 2px); width: var(--w); height: round(var(--w) / var(--r), 2px); border-radius: round(clamp(20px, 4.4vh, 44px), 4px); cursor: zoom-out; touch-action: pan-y; } .zoom .round { position: absolute; } .zoom [data-unzoom] { top: 24px; right: 24px; } .zoom [data-turn] { top: round(50% - 28px, 1px); left: 24px; } .zoom [data-turn='1'] { left: auto; right: 24px; } .games .in { grid-template: auto auto minmax(0, 1fr) / var(--wide); } .lead { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; font-size: var(--text); line-height: round(1.5em, 4px); color: var(--pale); } .lead p { text-wrap: balance; } .lead .actions { margin: 0; flex: none; } .cards { display: grid; grid-template-columns: repeat(3, var(--card)); gap: var(--card-gap); align-self: center; } .card { display: flex; flex-direction: column; border-radius: 32px; background: var(--ink-1); overflow: hidden; } .card .body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 28px; } .card h3 { font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; } .card p { color: var(--pale); text-wrap: pretty; } .card .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(152px, 1fr)); gap: 12px; margin-top: auto; padding-top: 12px; } .card .btn { min-height: 56px; padding: 12px 8px; } .card .btn.quiet { background: var(--ink-3); } .fit .track { --w: var(--card); gap: 0; border-radius: 32px; } .fit .pic { border-radius: 0; } .fit .arrows { position: absolute; right: 16px; bottom: 16px; } .fit .round { width: 48px; height: 48px; background: #fff; color: var(--ink); } .fit .round[aria-disabled='true'] { opacity: 0; pointer-events: none; } .form, .done { align-self: center; display: flex; flex-direction: column; gap: 16px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .field { display: block; width: 100%; height: 72px; padding: 0 24px; border: 0; border-radius: 24px; background: #fff; color: var(--ink); font-size: 20px; line-height: 28px; font-weight: 600; outline: 0; transition: box-shadow var(--base), background var(--base); } textarea.field { height: round(clamp(176px, 38vh, 560px), 4px); padding: 22px 24px; resize: none; scrollbar-width: none; } .field::placeholder { color: var(--hint); opacity: 1; } .field:focus { box-shadow: 0 0 0 4px var(--hot); } .field[aria-invalid='true'] { box-shadow: 0 0 0 4px var(--alert); } .err { color: var(--alert); font-weight: 600; } .err:empty { display: none; } .pair .err { margin-top: 12px; } .trap { position: absolute; left: -9999px; } .end { display: flex; align-items: center; gap: 24px; margin-top: 12px; } .end .btn { flex: none; } .end p { font-size: 18px; line-height: 24px; color: var(--pale); } .end p a { color: #fff; font-weight: 700; border-radius: 4px; transition: color var(--base); } .done { align-items: flex-start; gap: 24px; font-size: round(clamp(28px, 2.6vw, 44px), 4px); line-height: round(1.2em, 4px); font-weight: 700; outline: 0; overflow-wrap: anywhere; } .grin { --s: round(clamp(120px, 24vh, 200px), 40px); width: var(--s); height: calc(var(--s) * 21 / 20); color: var(--hot); } .about .in, .support .in { --aside: round(var(--wide) * 0.4, 4px); grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) var(--aside); } .about .text, .support .text { font-size: round(clamp(24px, min(2.3vw, 4.6vh), 44px), 4px); line-height: round(1.4em, 4px); font-weight: 600; color: #fff; letter-spacing: -0.01em; } .links { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--cols), var(--col)); gap: var(--gap); } .about .links .btn:last-child { grid-column: span 2; } .support .links .btn { grid-column: span 3; } .links .btn { min-height: 72px; padding: 12px 8px; font-size: 22px; } .links .i { width: 28px; height: 28px; } .fig { display: grid; place-items: center; min-height: 0; } .fig .grin { --s: round(min(24vw, 44vh), 40px); } .fig img { --s: round(min(var(--aside), 56vh), 4px); width: var(--s); height: var(--s); object-fit: cover; } .page { padding: var(--rim) var(--pad) 80px; } .page main { max-width: 760px; margin: round(clamp(40px, 8vh, 88px), 4px) auto 0; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; } .page h1 { display: block; font-size: round(clamp(44px, 6vw, 88px), 4px); } .page h2 { font-size: 28px; line-height: 36px; font-weight: 700; margin-bottom: 8px; } .page p { font-size: 20px; line-height: 32px; text-wrap: pretty; } .page p a { font-weight: 700; } .lost { min-height: 100svh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; padding: var(--pad); font-size: 24px; line-height: 32px; font-weight: 600; } .lost .grin { --s: 160px; color: var(--ink); } .lost h1 { font-size: round(clamp(36px, 6vw, 88px), 4px); white-space: normal; } @media (hover: hover) { .logo:hover { color: var(--ink-3); } .chip:hover, .tabs button:not([aria-pressed='true']):hover { background: #fff; } .cta:hover, .dee:hover .glass, .btn.dark:hover { background: var(--ink-2); } .btn.main:hover { background: var(--hot-2); } .btn.quiet:hover, .round:not([aria-disabled='true']):hover, .video:hover .disc { background: var(--ink-3); } .card .btn.quiet:hover { background: var(--ink-4); } .fit .round:not([aria-disabled='true']):hover { background: var(--soft); } .pic:hover img { filter: brightness(1.12); } .field:hover:not(:focus) { background: var(--pale); } .end p a:hover { color: var(--alert); } } .chip:active, .tabs button:not([aria-pressed='true']):active { background: var(--soft-2); } .cta:active, .dee:active .glass, .btn.dark:active { background: var(--ink-3); } .btn.main:active { background: var(--hot-3); } .btn.quiet:active, .round:not([aria-disabled='true']):active { background: var(--ink-4); } .card .btn.quiet:active { background: var(--ink-5); } .fit .round:not([aria-disabled='true']):active { background: var(--soft-2); } @media (min-width: 900px) { .work .in, .idea .in { grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr); row-gap: round(clamp(20px, 3vh, 32px), 4px); } .work .top, .idea .top { display: contents; } .work .top h2, .idea .top h2 { grid-area: 2 / 1; font-size: round(clamp(40px, min(4.4vw, 8vh), 84px), 4px); } .work .top img { --thumb: round(clamp(72px, 11vh, 120px), 4px); } .idea .top .sm { width: 105px; height: 100px; } .work .big, .idea .big { position: absolute; top: var(--rim); right: var(--pad); } .work .text, .idea .text { grid-area: 3 / 1; align-self: start; } .work .slides, .idea .form, .idea .done { grid-area: 1 / 2 / -1 / 3; margin-top: 64px; } .about .top h2 > :first-child, .support .top h2 > :first-child { display: none; } } @media (max-width: 1499px) { .card .btn { gap: 8px; font-size: 18px; } .card .btn .i { width: 20px; height: 20px; } } @media (min-width: 1180px) and (max-height: 860px) { .games .in { row-gap: 20px; } .games .track li { --r: 2.2 !important ; } .games .track img { object-position: 0 30%; } .card .body { padding: 20px 24px; gap: 8px; } .card h3 { font-size: 24px; line-height: 32px; } .card p { font-size: 18px; line-height: 24px; } .card .btn { min-height: 48px; padding: 8px; gap: 8px; font-size: 18px; } .card .btn .i { width: 20px; height: 20px; } .card .actions { padding-top: 8px; } } @media (max-width: 1399px) { :root { --gap: 12px; --card-gap: 24px; } .tabs button { font-size: 20px; } .chip.wide { display: none; } } @media (max-width: 1179px) { :root { --card-gap: 28px; --card: calc((var(--wide) - var(--card-gap)) / 2); } .about .links .btn { grid-column: span 2; } .about .links .btn:nth-child(n + 4) { grid-column: span 3; } .cards { grid-template-columns: repeat(2, var(--card)); } .card { border-radius: 28px; } .card:nth-child(3) { --card: var(--wide); grid-column: 1 / -1; } .tabs button { flex-direction: column; gap: 4px; height: 84px; font-size: 18px; line-height: 24px; } } @media (max-width: 899px) { :root { --right: var(--wide); } .hero { grid-template: auto minmax(0, 1fr) / var(--wide); gap: round(clamp(16px, 3vh, 32px), 4px); } h1 { font-size: round(down, clamp(36px, min(11.8vw, 6.6vh), 88px), 2px); } .stage { justify-items: start; } .face { --u: round(down, min(100cqw / 168, 100cqh / 160), 0.125px); margin-left: round(down, (100cqw - 168 * var(--u)) / 2, 1px); } .in { grid-template: auto / var(--wide); align-content: start; } .text { align-self: start; } .work .track { --h: round(min(64vh, 600px), 4px); } .precedent .track li { --w: calc(var(--wide) - var(--pad)); } .rozklad .track li:last-child { --w: round(var(--wide) * 1.5 - var(--pad), 2px); } .about .in, .support .in { grid-template: auto 1fr auto / var(--wide); align-content: stretch; } .fig { display: none; } .games .in { grid-template-rows: auto; } } @media (min-width: 700px) and (max-width: 899px) and (min-height: 1000px) { .about .in, .support .in { --aside: var(--wide); grid-template-rows: auto auto minmax(0, 1fr) auto; } .fig { display: grid; } .fig .grin { --s: round(44vw, 40px); } .fig img { --s: round(56vw, 4px); } } @media (max-width: 699px) { :root { --cols: 3; --gap: 8px; --card: var(--wide); } body { font-size: 18px; line-height: 28px; } .bar { gap: 8px; } .logo svg { height: 44px; } .side { gap: 8px; } .chip { height: 48px; padding: 0 14px; border-radius: 24px; } .chip:not(.lang) { width: 48px; padding: 0; } .chip:not(.lang) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .subs { font-size: 18px; line-height: 28px; } .cta { padding: 0 32px; font-size: 20px; } .tabs button { height: 72px; border-radius: 20px; font-size: 16px; line-height: 20px; } .tabs .i { width: 26px; height: 26px; } .pill { border-radius: 20px; } .top h2 { gap: 12px; } .cards { grid-template-columns: var(--card); } .card .body { padding: 24px; } .lead { flex-direction: column; align-items: stretch; } .actions .btn { flex: 1 1 100%; } .sheet .links .btn:nth-child(n) { grid-column: 1 / -1; } .links .btn { min-height: 64px; font-size: 20px; } .pair { grid-template-columns: 1fr; } .end { flex-direction: column; align-items: stretch; gap: 16px; } .track { gap: 16px; } .disc { width: 72px; height: 72px; right: 16px; bottom: 16px; } .disc .i { width: 32px; height: 32px; margin-left: 4px; } .zoom img { --w: round(down, min(100vw, 100dvh * var(--r)), 2px); border-radius: 0; } .zoom [data-turn] { top: auto; bottom: 24px; } .zoom .round { background: var(--ink); } } @media (max-width: 899px) and (max-height: 859px) { .hero { gap: 16px; } .say { gap: 12px; } .cta { height: 52px; } } @media (max-width: 699px) and (max-height: 799px) { .root { gap: 12px; padding-block: 16px; } .tabs button { height: 64px; gap: 2px; } h1 { font-size: round(down, clamp(36px, min(11.4vw, 6.2vh), 60px), 2px); } } @media (max-width: 359px) { .logo svg { height: 36px; } .side { gap: 6px; } .chip { height: 44px; } .chip:not(.lang) { width: 44px; } .chip.lang { padding: 0 12px; } .cta { padding: 0 24px; font-size: 18px; } .tabs button { font-size: 14px; } .top h2 { font-size: 24px; line-height: 28px; } .btn, .links .btn { padding: 12px 16px; font-size: 18px; } .card .actions { grid-template-columns: 1fr; } } @media (max-width: 359px) and (max-height: 639px) { .root { gap: 12px; padding-block: 12px; } .hero { gap: 8px; } .subs { font-size: 18px; line-height: 24px; } .tabs button { height: 48px; } .tabs .i { display: none; } } @media (max-height: 480px) and (min-width: 600px) { :root { --cols: 6; --gap: 8px; } .root { gap: 8px; padding-block: 8px; } .logo svg { height: 40px; } .chip { height: 48px; } .chip.only { width: 48px; } .hero { grid-template: minmax(0, 1fr) / var(--half) var(--half); gap: var(--gap); } h1 { font-size: round(down, min(5.4vw, 11vh), 2px); } .subs { display: none; } .say { gap: 8px; } .cta { height: 48px; } .tabs button { flex-direction: row; height: 48px; border-radius: 16px; font-size: 16px; } .tabs .i { display: none; } .pill { border-radius: 16px; } } @keyframes fade { from { opacity: 0; } } .first .bar, .first .hero, .first .tabs { animation: fade var(--slow) backwards; } .first .labs { transition: none; } .sheet.show .in { animation: fade var(--base) var(--fast) backwards; } .done { animation: fade var(--base); } @media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","inLanguage":"en","mainEntity":{"@type":"Person","name":"Denys","alternateName":["denysmakes","Stepovyk"],"url":"https://denysmakes.github.io/","image":"https://denysmakes.github.io/avatar.png","email":"denysmakes@gmail.com","description":"Denys makes games speak Ukrainian, builds Android apps and turns ideas into finished products.","sameAs":["https://t.me/denysmakes","https://www.youtube.com/@denysmakes","https://github.com/stepovyk","https://www.nexusmods.com/users/174402135"]}}</script>
 <noscript><style>dialog.sheet{display:block;position:static;height:auto}</style></noscript>
 </head>
 <body>
-<div class="root" data-pick="games">
-<header class="bar">
-<a class="logo" href="/" aria-label="Denys makes"><svg viewBox="40 24 720 232" fill="currentColor" aria-hidden="true"><g class="logo-m"><circle cx="68" cy="92" r="20"/><circle cx="68" cy="164" r="20"/><path fill-rule="evenodd" d="M116 48h20a80 80 0 0 1 0 160h-20a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zM144 88v80a40 40 0 0 0 0-80z"/></g><path d="M337 170.4 355.3 193Q346.8 201.7 332.9 206.7Q318.9 211.6 302.8 211.6Q281.9 211.6 266.5 204Q251.1 196.4 242.4 182.7Q233.8 169.1 233.8 151.2Q233.8 133 242.1 119.3Q250.4 105.5 264.6 97.9Q278.8 90.3 296.3 90.3Q313.5 90.3 326.9 97.8Q340.3 105.3 348 118.6Q355.6 131.9 355.6 149.6V150.9H318.9V146.9Q318.9 138.2 316.2 131.9Q313.5 125.7 308.5 122.2Q303.4 118.7 296 118.7Q288.9 118.7 283.4 122.4Q277.9 126.1 274.8 133Q271.7 140 271.7 150.3Q271.7 161.2 275.9 168.5Q280.2 175.8 287.8 179.4Q295.4 182.9 305.2 182.9Q323.3 182.9 337 170.4ZM355.6 161.9H256.4V140H351.8L355.6 149.8Z M488.3 208H450.5V142Q450.5 131.5 445.8 126.3Q441.1 121.2 433 121.2Q427.4 121.2 422.4 124.2Q417.3 127.2 414.2 133.5Q411.1 139.7 411.1 150V208H373.3V93.9H410.9V129.9H406.6Q408.2 113.8 414.4 105.3Q420.7 96.8 429.1 93.5Q437.5 90.3 445.1 90.3Q465 90.3 476.6 102.6Q488.3 114.9 488.3 138.2Z M595.3 93.9H633.1L581.2 216.7Q573.8 234.2 562 242.8Q550.3 251.4 532.6 251.4H515.6V221H529.9Q536.4 221 541 218.3Q545.6 215.6 548 209.3L548.5 208L499.9 93.9H538.6L572.4 186.3H561.2Z M638.9 191.2 657.9 168.4Q665.3 175.8 676.5 180Q687.7 184.3 698 184.3Q706.5 184.3 711.1 181.7Q715.7 179.1 715.7 175.6Q715.7 171.3 711.2 169.4Q706.7 167.5 693.5 165.7Q669.3 162.3 657 154Q644.7 145.6 644.7 130.1Q644.7 118.3 651.4 109.3Q658.2 100.4 669.8 95.3Q681.4 90.3 696.2 90.3Q714.1 90.3 727.9 95.7Q741.6 101 750.8 109.1L731.8 132.1Q724.8 125.7 715.6 121.6Q706.3 117.6 696.4 117.6Q688.8 117.6 684.6 120.2Q680.3 122.7 680.3 126.1Q680.3 129.9 685.1 131.5Q689.9 133 702.5 134.8Q725.5 138.4 738.5 146.9Q751.5 155.4 751.5 172Q751.5 184.1 744.5 193Q737.6 202 725.1 206.8Q712.5 211.6 695.7 211.6Q678.7 211.6 663.6 206Q648.5 200.4 638.9 191.2Z"/></svg></a>
-<div class="side">
-<a class="chip" href="#about" data-open="about"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>About</span></a>
-<a class="chip" href="#support" data-open="support"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span>Support</span></a>
-<a class="chip only wide" href="https://t.me/denysmakes" target="_blank" rel="noopener" aria-label="Telegram"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
-<a class="chip only wide" href="https://www.youtube.com/@denysmakes" target="_blank" rel="noopener" aria-label="YouTube"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-<a class="chip only wide" href="https://github.com/stepovyk" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-<a class="chip lang" href="/uk/" hreflang="uk" lang="uk" aria-label="УКР – Українською">УКР</a>
-</div>
-</header>
-<main class="hero">
-<div class="say">
-<h1><span class="v" data-v="games"><span class="ln"><span class="w">Denys makes</span></span> <span class="ln"><span class="w">games speak</span></span> <span class="ln"><span class="w">Ukrainian</span></span></span><span class="v" data-v="kopiyka" aria-hidden="true"><span class="ln"><span class="w">Denys makes</span></span> <span class="ln"><span class="w">budgeting</span></span> <span class="ln"><span class="w">simple</span></span></span><span class="v" data-v="smak" aria-hidden="true"><span class="ln"><span class="w">Denys makes</span></span> <span class="ln"><span class="w">home cooking</span></span> <span class="ln"><span class="w">easy</span></span></span><span class="v" data-v="precedent" aria-hidden="true"><span class="ln"><span class="w">Denys makes</span></span> <span class="ln"><span class="w">decisions</span></span> <span class="ln"><span class="w">stick</span></span></span><span class="v" data-v="rozklad" aria-hidden="true"><span class="ln"><span class="w">Denys makes</span></span> <span class="ln"><span class="w">timetables</span></span> <span class="ln"><span class="w">clear</span></span></span><span class="v" data-v="idea" aria-hidden="true"><span class="ln"><span class="w">Denys makes</span></span> <span class="ln"><span class="w">your idea</span></span> <span class="ln"><span class="w">real</span></span></span></h1>
-<div class="subs"><p data-v="games">World at War, Bannerlord and RimWorld, free to download.</p><p data-v="kopiyka" aria-hidden="true">Kopiyka, an Android app that shows where your money goes.</p><p data-v="smak" aria-hidden="true">Smak, an Android recipe book that also writes the shopping list.</p><p data-v="precedent" aria-hidden="true">Precedent, a Jira app that checks new work against past decisions.</p><p data-v="rozklad" aria-hidden="true">Over 1,000 groups of my university in one quick search.</p><p data-v="idea" aria-hidden="true">You bring the idea, I deliver it designed, built and tested.</p></div>
-<a class="cta" href="#games" data-go><span class="labs"><span data-v="games">See translations</span><span data-v="kopiyka" aria-hidden="true">See Kopiyka</span><span data-v="smak" aria-hidden="true">See Smak</span><span data-v="precedent" aria-hidden="true">See Precedent</span><span data-v="rozklad" aria-hidden="true">See the timetable</span><span data-v="idea" aria-hidden="true">Message me</span></span></a>
-</div>
-<div class="stage"><div class="face">
-<button type="button" class="eyes" aria-pressed="false" aria-label="Smile"><i></i><i></i></button>
-<button type="button" class="dee" data-go aria-label="See translations"><span class="glass"><span class="hole"></span><span class="scr" data-v="games"><img src="/media/bannerlord-card.ea8b4d31.webp" width="654" height="1200" alt="" decoding="async" draggable="false" fetchpriority="high"></span><span class="scr" data-v="kopiyka"><img src="/media/kopiyka-en-1.da8c2db8.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></span><span class="scr" data-v="smak"><img src="/media/smak-en-1.b23219ec.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></span><span class="scr" data-v="precedent"><img src="/media/precedent-card.38874e76.webp" width="416" height="900" alt="" decoding="async" draggable="false" loading="lazy"></span><span class="scr" data-v="rozklad"><img src="/media/rozklad-1.c0d774f0.webp" width="660" height="1320" alt="" decoding="async" draggable="false" loading="lazy"></span></span><img class="obj" data-v="games" src="/media/games.eec416c6.svg" width="224" height="320" alt="" draggable="false"><img class="obj" data-v="kopiyka" src="/media/kopiyka.78b14902.svg" width="224" height="320" alt="" draggable="false"><img class="obj" data-v="smak" src="/media/smak.7a62c46c.svg" width="224" height="320" alt="" draggable="false"><img class="obj" data-v="precedent" src="/media/precedent.d207c714.svg" width="224" height="320" alt="" draggable="false"><img class="obj" data-v="rozklad" src="/media/rozklad.83d918c0.svg" width="224" height="320" alt="" draggable="false"></button>
-</div></div>
-</main>
-<nav class="tabs" aria-label="Projects"><span class="pill" aria-hidden="true"></span><button type="button" data-tab="games" data-go-label="See translations" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/></svg><span>Games</span></button><button type="button" data-tab="kopiyka" data-go-label="See Kopiyka" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Budget</span></button><button type="button" data-tab="smak" data-go-label="See Smak" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg><span>Recipes</span></button><button type="button" data-tab="precedent" data-go-label="See Precedent" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/><path d="m9 10 2 2 4-4"/></svg><span>Decisions</span></button><button type="button" data-tab="rozklad" data-go-label="See the timetable" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg><span>Timetable</span></button><button type="button" data-tab="idea" data-go-label="Message me" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Your idea</span></button></nav>
-</div>
-<dialog id="games" class="sheet games" aria-labelledby="t-games"><div class="in"><header class="top"><h2 id="t-games"><img src="/media/games.eec416c6.svg" width="224" height="320" alt="" loading="lazy"><span>Games in Ukrainian</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="lead"><p>Free translations in natural, carefully edited Ukrainian. Players choose which Call of Duty I translate next.</p><div class="actions"><a class="btn quiet" href="https://t.me/stepovyk_ua/13" target="_blank" rel="noopener"><span>Vote in Telegram</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div><div class="cards"><article class="card"><div class="slides fit"><ul class="track" tabindex="0" aria-label="Call of Duty: World at War: screenshots"><li style="--r:1.7778"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Ukrainian subtitles in the campaign"><img src="/media/waw-1.04f907f9.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li><li style="--r:1.7778"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: A cutscene with Ukrainian subtitles"><img src="/media/waw-2.058fe881.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li><li style="--r:1.7778"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: The main menu in Ukrainian"><img src="/media/waw-3.b08b7d3f.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li><li style="--r:1.7778"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Mission selection in Ukrainian"><img src="/media/waw-4.62a75654.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li></ul><div class="arrows"><button type="button" class="round" data-step="-1" aria-label="Previous" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-step="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div><div class="body"><h3>Call of Duty: World at War</h3><p>Over 9,600 lines: campaign, zombies and multiplayer. The installer adds or removes the translation in one click.</p><div class="actions"><a class="btn main" href="https://github.com/stepovyk/cod-waw-ukrainian/releases/latest" target="_blank" rel="noopener"><span>Download</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="btn quiet" href="https://www.nexusmods.com/callofdutyworldatwar/mods/138" target="_blank" rel="noopener"><span>Nexus Mods</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div></article><article class="card"><div class="slides fit"><ul class="track" tabindex="0" aria-label="Mount &amp; Blade II: Bannerlord: screenshots"><li style="--r:1.7778"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: The main menu in Ukrainian"><img src="/media/bannerlord-1.f3b0d844.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li><li style="--r:1.7778"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Choosing a culture"><img src="/media/bannerlord-2.3fa00215.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li><li style="--r:1.7778"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Skills"><img src="/media/bannerlord-3.80c04744.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li><li style="--r:1.7778"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Subtitles in the intro"><img src="/media/bannerlord-4.3887bf75.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li></ul><div class="arrows"><button type="button" class="round" data-step="-1" aria-label="Previous" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-step="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div><div class="body"><h3>Mount &amp; Blade II: Bannerlord</h3><p>20,965 lines. Town and character names decline correctly in every sentence.</p><div class="actions"><a class="btn main" href="https://github.com/stepovyk/bannerlord-ukrainian/releases/latest" target="_blank" rel="noopener"><span>Download</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="btn quiet" href="https://www.nexusmods.com/mountandblade2bannerlord/mods/14111" target="_blank" rel="noopener"><span>Nexus Mods</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div></article><article class="card"><div class="slides fit"><ul class="track" tabindex="0" aria-label="RimWorld: screenshots"><li style="--r:1.7778"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: RimWorld"><img src="/media/rimworld-1.e98922e5.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li></ul></div><div class="body"><h3>RimWorld</h3><p>The whole translation reworked, with every DLC. It is now part of the official Ukrainian one.</p><div class="actions"><a class="btn main" href="https://t.me/stepovyk_ua/16" target="_blank" rel="noopener"><span>Telegram</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="btn quiet" href="https://github.com/Ludeon/RimWorld-Ukrainian/pull/40" target="_blank" rel="noopener"><span>GitHub</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div></article></div></div></dialog>
-<dialog id="kopiyka" class="sheet work kopiyka" aria-labelledby="t-kopiyka"><div class="in"><header class="top"><h2 id="t-kopiyka"><img src="/media/kopiyka.78b14902.svg" width="224" height="320" alt="" loading="lazy"><span>Kopiyka</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>Accounts, budgets, goals and subscriptions in one Android app. Your records are stored on your phone. Free and without ads; Pro adds receipt scanning, a shared budget and automatic import from your bank.</p><div class="actions"><a class="btn main" href="https://www.steppe.workers.dev/kopiyka/download/kopiyka.apk"><span>Download APK</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></a><a class="btn quiet" href="https://stepovyk.github.io/en/kopiyka/" target="_blank" rel="noopener"><span>All features</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div><div class="slides "><ul class="track" tabindex="0" aria-label="Kopiyka: screenshots"><li style="--r:0.4609"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: All your money on one screen"><img src="/media/kopiyka-en-1.da8c2db8.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>All your money on one screen</figcaption></figure></li><li style="--r:0.4609"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Ask the assistant"><img src="/media/kopiyka-en-2.7ea9ab21.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>Ask the assistant</figcaption></figure></li><li style="--r:0.4609"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: See where money goes"><img src="/media/kopiyka-en-3.51672a75.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>See where money goes</figcaption></figure></li><li style="--r:0.4609"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Every expense by day"><img src="/media/kopiyka-en-4.b1d5a086.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>Every expense by day</figcaption></figure></li><li style="--r:0.4609"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Net worth over the year"><img src="/media/kopiyka-en-5.6cb47374.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>Net worth over the year</figcaption></figure></li><li style="--r:0.4609"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: A new record in two taps"><img src="/media/kopiyka-en-6.4217ddc1.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>A new record in two taps</figcaption></figure></li></ul><div class="arrows"><button type="button" class="round" data-step="-1" aria-label="Previous" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-step="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div></dialog>
-<dialog id="smak" class="sheet work smak" aria-labelledby="t-smak"><div class="in"><header class="top"><h2 id="t-smak"><img src="/media/smak.7a62c46c.svg" width="224" height="320" alt="" loading="lazy"><span>Smak</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>Recipes from websites, chats and photos in one Android book. It scales servings, plans the week and writes the shopping list. Free and without ads; Pro gives more help from the AI chef. Now in testing on Google Play: join the testers, then install.</p><div class="actions"><a class="btn main" href="https://groups.google.com/g/steppe-testers" target="_blank" rel="noopener"><span>1. Join the testers</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="btn quiet" href="https://play.google.com/apps/testing/ua.steppe.smak" target="_blank" rel="noopener"><span>2. Install</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div><div class="slides "><ul class="track" tabindex="0" aria-label="Smak: screenshots"><li style="--r:0.4622"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: All recipes in one book"><img src="/media/smak-en-1.b23219ec.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>All recipes in one book</figcaption></figure></li><li style="--r:0.4622"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Servings scale themselves"><img src="/media/smak-en-4.c99dab37.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>Servings scale themselves</figcaption></figure></li><li style="--r:0.4622"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: A chef that does the work"><img src="/media/smak-en-2.4ce82654.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>A chef that does the work</figcaption></figure></li><li style="--r:0.4622"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Recipes from sites and photos"><img src="/media/smak-en-3.0478ddef.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>Recipes from sites and photos</figcaption></figure></li><li style="--r:0.4622"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: A menu for the week"><img src="/media/smak-en-6.6c44c346.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>A menu for the week</figcaption></figure></li><li style="--r:0.4622"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: A ready shopping list"><img src="/media/smak-en-7.ed374d60.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>A ready shopping list</figcaption></figure></li></ul><div class="arrows"><button type="button" class="round" data-step="-1" aria-label="Previous" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-step="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div></dialog>
-<dialog id="precedent" class="sheet work precedent" aria-labelledby="t-precedent"><div class="in"><header class="top"><h2 id="t-precedent"><img src="/media/precedent.d207c714.svg" width="224" height="320" alt="" loading="lazy"><span>Precedent</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>Teams decide something, write it down and forget it. Precedent puts that decision on the Jira ticket that goes against it, with the reason and the source. Made for Atlassian's Codegeist 2026.</p><div class="actions"><button type="button" class="btn main" data-play><span>Watch the video</span><svg class="i mv" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button><a class="btn quiet" href="https://devpost.com/software/precedent-dy4oqh" target="_blank" rel="noopener"><span>Devpost</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div><div class="slides "><ul class="track" tabindex="0" aria-label="Precedent: screenshots"><li style="--r:1.7778"><figure><button type="button" class="video" data-video="qDttC4mjy-M" data-title="Precedent in under three minutes" aria-label="Play the video"><img src="/media/precedent-1.35838395.webp" width="1600" height="900" alt="" decoding="async" draggable="false" loading="lazy"><span class="disc"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span></button><figcaption>Precedent in under three minutes</figcaption></figure></li><li style="--r:1.7778"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: The ticket picks PayPal, the team chose Stripe"><img src="/media/precedent-4.ae170aef.webp" width="1600" height="900" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>The ticket picks PayPal, the team chose Stripe</figcaption></figure></li><li style="--r:1.7778"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: All decisions in one ledger"><img src="/media/precedent-2.bd5229bd.webp" width="1600" height="900" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>All decisions in one ledger</figcaption></figure></li><li style="--r:1.7778"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Exceptions, granted and explained"><img src="/media/precedent-3.73b627ab.webp" width="1600" height="900" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>Exceptions, granted and explained</figcaption></figure></li></ul><div class="arrows"><button type="button" class="round" data-step="-1" aria-label="Previous" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-step="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div></dialog>
-<dialog id="rozklad" class="sheet work rozklad" aria-labelledby="t-rozklad"><div class="in"><header class="top"><h2 id="t-rozklad"><img src="/media/rozklad.83d918c0.svg" width="224" height="320" alt="" loading="lazy"><span>University timetable</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>Type a few letters of a group or a teacher and see the week. It marks the current class, connects to Google Calendar and works offline. Unofficial, for students of the Kharkiv university of economics (KHNEU), in Ukrainian.</p><div class="actions"><a class="btn main" href="https://rozklad.steppe.workers.dev" target="_blank" rel="noopener"><span>Open the timetable</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div><div class="slides "><ul class="track" tabindex="0" aria-label="University timetable: screenshots"><li style="--r:0.5000"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: A day on the phone"><img src="/media/rozklad-1.c0d774f0.webp" width="660" height="1320" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>A day on the phone</figcaption></figure></li><li style="--r:1.6000"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: The whole week on a computer"><img src="/media/rozklad-2.80ec8517.webp" width="1800" height="1125" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>The whole week on a computer</figcaption></figure></li></ul><div class="arrows"><button type="button" class="round" data-step="-1" aria-label="Previous" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-step="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div></dialog>
-<dialog id="idea" class="sheet idea" aria-labelledby="t-idea"><div class="in"><header class="top"><h2 id="t-idea"><svg class="sm" viewBox="48 44 172 168" fill="currentColor" aria-hidden="true"><circle cx="68" cy="92" r="20"/><circle cx="68" cy="164" r="20"/><path fill-rule="evenodd" d="M116 48h20a80 80 0 0 1 0 160h-20a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zM144 88v80a40 40 0 0 0 0-80z"/></svg><span>Tell me your idea</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>A website, an app, a bot, a translation or something that doesn't have a name yet. Write a few sentences, and I'll reply by email.</p><div class="actions"><a class="btn quiet" href="mailto:denysmakes@gmail.com"><span>denysmakes@gmail.com</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a></div></div>
-<form class="form" action="https://www.steppe.workers.dev/api/forms" method="post" novalidate data-error="It didn't send. Check the connection and try again, or write to" data-done="Got it! I'll reply to" data-sending="Sending" data-mail="Check the email address" data-short="Write at least a few words">
-<input type="hidden" name="form-name" value="contact"><input type="hidden" name="app" value="other"><input type="hidden" name="language" value="en"><p class="trap"><label>Website <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<div class="pair"><div><label class="field"><input name="name" maxlength="80" autocomplete="name" placeholder=" "><span>Your name</span></label></div><div><label class="field"><input name="email" type="email" maxlength="120" autocomplete="email" required placeholder=" " aria-describedby="e-email"><span>Your email</span></label><p class="err" id="e-email" aria-live="polite"></p></div></div>
-<label class="field area"><textarea name="message" maxlength="6000" required placeholder=" " aria-describedby="e-message"></textarea><span>What should I make?</span></label>
-<p class="err" id="e-message" aria-live="polite"></p>
-<div class="end"><button class="btn main" type="submit"><span data-label>Send</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg></button><p>I use your message only to reply and delete it after 12 months. <a href="/privacy/">Privacy</a></p></div>
-<p class="err wide" id="e-form" aria-live="assertive" data-email="denysmakes@gmail.com"></p>
-</form>
-<div class="done" hidden tabindex="-1"><svg class="grin" viewBox="48 44 172 168" fill="currentColor" aria-hidden="true"><circle cx="68" cy="92" r="20"/><circle cx="68" cy="164" r="20"/><path fill-rule="evenodd" d="M116 48h20a80 80 0 0 1 0 160h-20a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zM144 88v80a40 40 0 0 0 0-80z"/></svg><p data-done-text></p><button type="button" class="btn quiet" data-again><span>Write another</span></button></div></div></dialog>
-<dialog id="about" class="sheet about" aria-labelledby="t-about"><div class="in"><header class="top"><h2 id="t-about"><svg class="sm" viewBox="48 44 172 168" fill="currentColor" aria-hidden="true"><circle cx="68" cy="92" r="20"/><circle cx="68" cy="164" r="20"/><path fill-rule="evenodd" d="M116 48h20a80 80 0 0 1 0 160h-20a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zM144 88v80a40 40 0 0 0 0-80z"/></svg><span>Hi, I'm Denys</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>I'm from Ukraine. I translate games into Ukrainian, make Android apps and websites, and turn other people's ideas into finished products.</p><p>I used to sign my work as Stepovyk. It's still me, and the old links keep working.</p></div><div class="fig" aria-hidden="true"><svg class="grin" viewBox="48 44 172 168" fill="currentColor"><circle cx="68" cy="92" r="20"/><circle cx="68" cy="164" r="20"/><path fill-rule="evenodd" d="M116 48h20a80 80 0 0 1 0 160h-20a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zM144 88v80a40 40 0 0 0 0-80z"/></svg></div><div class="links"><a class="btn quiet" href="https://t.me/denysmakes" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a><a class="btn quiet" href="https://www.youtube.com/@denysmakes" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a><a class="btn quiet" href="https://github.com/stepovyk" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a><a class="btn quiet" href="https://www.nexusmods.com/users/174402135" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/></svg><span>Nexus Mods</span></a><a class="btn quiet" href="mailto:denysmakes@gmail.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>denysmakes@gmail.com</span></a></div></div></dialog>
-<dialog id="support" class="sheet support" aria-labelledby="t-support"><div class="in"><header class="top"><h2 id="t-support"><svg class="sm" viewBox="48 44 172 168" fill="currentColor" aria-hidden="true"><circle cx="68" cy="92" r="20"/><circle cx="68" cy="164" r="20"/><path fill-rule="evenodd" d="M116 48h20a80 80 0 0 1 0 160h-20a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zM144 88v80a40 40 0 0 0 0-80z"/></svg><span>Support my work</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>The translations are free, and so is everything essential in the apps. If something of mine was useful to you, a donation gives me more time for the next one. Both links go to Ukrainian banks, so a card from abroad may not work.</p></div><div class="fig" aria-hidden="true"><img src="/media/kopiyka.78b14902.svg" width="224" height="320" alt="" loading="lazy"></div><div class="links two"><a class="btn main" href="https://send.monobank.ua/jar/8aeC9dGFrn" target="_blank" rel="noopener"><span>Donate with monobank</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="btn main" href="https://www.privat24.ua/send/kkyqm" target="_blank" rel="noopener"><span>Donate with Privat24</span><svg class="i mv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div></dialog>
-<dialog class="zoom" aria-label="Screenshots"><img alt=""><button type="button" class="round big" data-unzoom aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button type="button" class="round big" data-turn="-1" aria-label="Previous"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round big" data-turn="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></dialog>
+<div class="root" data-pick="games"><header class="bar"><a class="logo" href="/" aria-label="Denys makes"><svg viewBox="40 20 720 240" fill="currentColor" aria-hidden="true"><circle cx="68" cy="92" r="20"/><circle cx="68" cy="164" r="20"/><path fill-rule="evenodd" d="M116 48h20a80 80 0 0 1 0 160h-20a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zM144 88v80a40 40 0 0 0 0-80z"/><path d="M337 170.4 355.3 193Q346.8 201.7 332.9 206.7Q318.9 211.6 302.8 211.6Q281.9 211.6 266.5 204Q251.1 196.4 242.4 182.7Q233.8 169.1 233.8 151.2Q233.8 133 242.1 119.3Q250.4 105.5 264.6 97.9Q278.8 90.3 296.3 90.3Q313.5 90.3 326.9 97.8Q340.3 105.3 348 118.6Q355.6 131.9 355.6 149.6V150.9H318.9V146.9Q318.9 138.2 316.2 131.9Q313.5 125.7 308.5 122.2Q303.4 118.7 296 118.7Q288.9 118.7 283.4 122.4Q277.9 126.1 274.8 133Q271.7 140 271.7 150.3Q271.7 161.2 275.9 168.5Q280.2 175.8 287.8 179.4Q295.4 182.9 305.2 182.9Q323.3 182.9 337 170.4ZM355.6 161.9H256.4V140H351.8L355.6 149.8Z M488.3 208H450.5V142Q450.5 131.5 445.8 126.3Q441.1 121.2 433 121.2Q427.4 121.2 422.4 124.2Q417.3 127.2 414.2 133.5Q411.1 139.7 411.1 150V208H373.3V93.9H410.9V129.9H406.6Q408.2 113.8 414.4 105.3Q420.7 96.8 429.1 93.5Q437.5 90.3 445.1 90.3Q465 90.3 476.6 102.6Q488.3 114.9 488.3 138.2Z M595.3 93.9H633.1L581.2 216.7Q573.8 234.2 562 242.8Q550.3 251.4 532.6 251.4H515.6V221H529.9Q536.4 221 541 218.3Q545.6 215.6 548 209.3L548.5 208L499.9 93.9H538.6L572.4 186.3H561.2Z M638.9 191.2 657.9 168.4Q665.3 175.8 676.5 180Q687.7 184.3 698 184.3Q706.5 184.3 711.1 181.7Q715.7 179.1 715.7 175.6Q715.7 171.3 711.2 169.4Q706.7 167.5 693.5 165.7Q669.3 162.3 657 154Q644.7 145.6 644.7 130.1Q644.7 118.3 651.4 109.3Q658.2 100.4 669.8 95.3Q681.4 90.3 696.2 90.3Q714.1 90.3 727.9 95.7Q741.6 101 750.8 109.1L731.8 132.1Q724.8 125.7 715.6 121.6Q706.3 117.6 696.4 117.6Q688.8 117.6 684.6 120.2Q680.3 122.7 680.3 126.1Q680.3 129.9 685.1 131.5Q689.9 133 702.5 134.8Q725.5 138.4 738.5 146.9Q751.5 155.4 751.5 172Q751.5 184.1 744.5 193Q737.6 202 725.1 206.8Q712.5 211.6 695.7 211.6Q678.7 211.6 663.6 206Q648.5 200.4 638.9 191.2Z"/></svg></a><div class="side"><a class="chip" href="#about" data-open="about"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>About</span></a><a class="chip" href="#support" data-open="support"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span>Support</span></a><a class="chip only wide" href="https://t.me/denysmakes" target="_blank" rel="noopener" aria-label="Telegram"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="chip only wide" href="https://www.youtube.com/@denysmakes" target="_blank" rel="noopener" aria-label="YouTube"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a class="chip only wide" href="https://github.com/stepovyk" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="chip lang" href="/uk/" hreflang="uk" lang="uk" aria-label="УКР – Українською">УКР</a></div></header><main class="hero"><div class="say"><h1><span class="v" data-v="games"><span class="ln">Denys makes</span> <span class="ln">games speak</span> <span class="ln">Ukrainian</span></span><span class="v" data-v="kopiyka" aria-hidden="true"><span class="ln">Denys makes</span> <span class="ln">budgeting</span> <span class="ln">simple</span></span><span class="v" data-v="smak" aria-hidden="true"><span class="ln">Denys makes</span> <span class="ln">home cooking</span> <span class="ln">easy</span></span><span class="v" data-v="precedent" aria-hidden="true"><span class="ln">Denys makes</span> <span class="ln">decisions</span> <span class="ln">stick</span></span><span class="v" data-v="rozklad" aria-hidden="true"><span class="ln">Denys makes</span> <span class="ln">timetables</span> <span class="ln">clear</span></span><span class="v" data-v="idea" aria-hidden="true"><span class="ln">Denys makes</span> <span class="ln">your idea</span> <span class="ln">real</span></span></h1><div class="subs"><p data-v="games">World at War, Bannerlord and RimWorld, free to download.</p><p data-v="kopiyka" aria-hidden="true">Kopiyka, an Android app that shows where your money goes.</p><p data-v="smak" aria-hidden="true">Smak, an Android recipe book that also writes the shopping list.</p><p data-v="precedent" aria-hidden="true">Precedent, a Jira app that checks new work against past decisions.</p><p data-v="rozklad" aria-hidden="true">Over 1,000 groups of my university in one quick search.</p><p data-v="idea" aria-hidden="true">You bring the idea, I deliver it designed, built and tested.</p></div><a class="cta" href="#games" data-go><span class="labs"><span data-v="games">See translations</span><span data-v="kopiyka" aria-hidden="true">See Kopiyka</span><span data-v="smak" aria-hidden="true">See Smak</span><span data-v="precedent" aria-hidden="true">See Precedent</span><span data-v="rozklad" aria-hidden="true">See the timetable</span><span data-v="idea" aria-hidden="true">Message me</span></span></a></div><div class="stage"><div class="face"><span class="eyes" aria-hidden="true"><i></i><i></i></span><button type="button" class="dee" data-go aria-label="See translations"><span class="glass"><span class="hole"></span><span class="scr" data-v="games"><img src="/media/bannerlord-card.ea8b4d31.webp" width="654" height="1200" alt="" decoding="async" draggable="false" fetchpriority="high"></span><span class="scr" data-v="kopiyka"><img src="/media/kopiyka-en-1.da8c2db8.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></span><span class="scr" data-v="smak"><img src="/media/smak-en-1.b23219ec.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></span><span class="scr" data-v="precedent"><img src="/media/precedent-card.38874e76.webp" width="416" height="900" alt="" decoding="async" draggable="false" loading="lazy"></span><span class="scr" data-v="rozklad"><img src="/media/rozklad-1.c0d774f0.webp" width="660" height="1320" alt="" decoding="async" draggable="false" loading="lazy"></span></span><img class="obj" data-v="games" src="/media/games.eec416c6.svg" width="224" height="320" alt="" draggable="false"><img class="obj" data-v="kopiyka" src="/media/kopiyka.78b14902.svg" width="224" height="320" alt="" draggable="false"><img class="obj" data-v="smak" src="/media/smak.7a62c46c.svg" width="224" height="320" alt="" draggable="false"><img class="obj" data-v="precedent" src="/media/precedent.d207c714.svg" width="224" height="320" alt="" draggable="false"><img class="obj" data-v="rozklad" src="/media/rozklad.83d918c0.svg" width="224" height="320" alt="" draggable="false"></button></div></div></main><nav class="tabs" aria-label="Projects"><span class="pill" aria-hidden="true"></span><button type="button" data-tab="games" data-go-label="See translations" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/></svg><span>Games</span></button><button type="button" data-tab="kopiyka" data-go-label="See Kopiyka" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Budget</span></button><button type="button" data-tab="smak" data-go-label="See Smak" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg><span>Recipes</span></button><button type="button" data-tab="precedent" data-go-label="See Precedent" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/><path d="m9 10 2 2 4-4"/></svg><span>Decisions</span></button><button type="button" data-tab="rozklad" data-go-label="See the timetable" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg><span>Timetable</span></button><button type="button" data-tab="idea" data-go-label="Message me" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Your idea</span></button></nav></div><dialog id="games" class="sheet games" aria-labelledby="t-games"><div class="in"><header class="top"><h2 id="t-games"><img src="/media/games.eec416c6.svg" width="224" height="320" alt="" loading="lazy"><span>Games in Ukrainian</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="lead"><p>Free translations in natural, carefully edited Ukrainian. Players choose which Call of Duty I translate next.</p><div class="actions"><a class="btn quiet" href="https://t.me/stepovyk_ua/13" target="_blank" rel="noopener"><span>Vote in Telegram</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div><div class="cards"><article class="card"><div class="slides fit"><ul class="track" tabindex="0" aria-label="Call of Duty: World at War: screenshots"><li style="--r:1.7777777777777777"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Ukrainian subtitles in the campaign"><img src="/media/waw-1.04f907f9.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li><li style="--r:1.7777777777777777"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: A cutscene with Ukrainian subtitles"><img src="/media/waw-2.058fe881.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li><li style="--r:1.7777777777777777"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: The main menu in Ukrainian"><img src="/media/waw-3.b08b7d3f.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li><li style="--r:1.7777777777777777"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Mission selection in Ukrainian"><img src="/media/waw-4.62a75654.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li></ul><div class="arrows"><button type="button" class="round" data-step="-1" aria-label="Previous" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-step="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div><div class="body"><h3>Call of Duty: World at War</h3><p>Over 9,600 lines: campaign, zombies and multiplayer. The installer adds or removes the translation in one click.</p><div class="actions"><a class="btn main" href="https://github.com/stepovyk/cod-waw-ukrainian/releases/latest" target="_blank" rel="noopener"><span>Download</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="btn quiet" href="https://www.nexusmods.com/callofdutyworldatwar/mods/138" target="_blank" rel="noopener"><span>Nexus Mods</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div></article><article class="card"><div class="slides fit"><ul class="track" tabindex="0" aria-label="Mount &amp; Blade II: Bannerlord: screenshots"><li style="--r:1.7777777777777777"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: The main menu in Ukrainian"><img src="/media/bannerlord-1.f3b0d844.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li><li style="--r:1.7777777777777777"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Choosing a culture"><img src="/media/bannerlord-2.3fa00215.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li><li style="--r:1.7777777777777777"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Skills"><img src="/media/bannerlord-3.80c04744.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li><li style="--r:1.7777777777777777"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Subtitles in the intro"><img src="/media/bannerlord-4.3887bf75.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li></ul><div class="arrows"><button type="button" class="round" data-step="-1" aria-label="Previous" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-step="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div><div class="body"><h3>Mount &amp; Blade II: Bannerlord</h3><p>20,965 lines. Town and character names decline correctly in every sentence.</p><div class="actions"><a class="btn main" href="https://github.com/stepovyk/bannerlord-ukrainian/releases/latest" target="_blank" rel="noopener"><span>Download</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="btn quiet" href="https://www.nexusmods.com/mountandblade2bannerlord/mods/14111" target="_blank" rel="noopener"><span>Nexus Mods</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div></article><article class="card"><div class="slides fit"><ul class="track" tabindex="0" aria-label="RimWorld: screenshots"><li style="--r:1.7777777777777777"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: RimWorld"><img src="/media/rimworld-1.e98922e5.webp" width="1280" height="720" alt="" decoding="async" draggable="false" loading="lazy"></button></figure></li></ul></div><div class="body"><h3>RimWorld</h3><p>The whole translation reworked, with every DLC. It is now part of the official Ukrainian one.</p><div class="actions"><a class="btn main" href="https://t.me/stepovyk_ua/16" target="_blank" rel="noopener"><span>Telegram</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="btn quiet" href="https://github.com/Ludeon/RimWorld-Ukrainian/pull/40" target="_blank" rel="noopener"><span>GitHub</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div></article></div></div></dialog><dialog id="kopiyka" class="sheet work kopiyka" aria-labelledby="t-kopiyka"><div class="in"><header class="top"><h2 id="t-kopiyka"><img src="/media/kopiyka.78b14902.svg" width="224" height="320" alt="" loading="lazy"><span>Kopiyka</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>Accounts, budgets, goals and subscriptions in one Android app. Your records are stored on your phone. Free and without ads; Pro adds receipt scanning, a shared budget and automatic import from your bank.</p><div class="actions"><a class="btn main" href="https://www.steppe.workers.dev/kopiyka/download/kopiyka.apk"><span>Download APK</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></a><a class="btn quiet" href="https://stepovyk.github.io/en/kopiyka/" target="_blank" rel="noopener"><span>All features</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div><div class="slides "><ul class="track" tabindex="0" aria-label="Kopiyka: screenshots"><li style="--r:0.46089385474860334"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: All your money on one screen"><img src="/media/kopiyka-en-1.da8c2db8.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>All your money on one screen</figcaption></figure></li><li style="--r:0.46089385474860334"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Ask the assistant"><img src="/media/kopiyka-en-2.7ea9ab21.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>Ask the assistant</figcaption></figure></li><li style="--r:0.46089385474860334"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: See where money goes"><img src="/media/kopiyka-en-3.51672a75.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>See where money goes</figcaption></figure></li><li style="--r:0.46089385474860334"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Every expense by day"><img src="/media/kopiyka-en-4.b1d5a086.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>Every expense by day</figcaption></figure></li><li style="--r:0.46089385474860334"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Net worth over the year"><img src="/media/kopiyka-en-5.6cb47374.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>Net worth over the year</figcaption></figure></li><li style="--r:0.46089385474860334"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: A new record in two taps"><img src="/media/kopiyka-en-6.4217ddc1.webp" width="660" height="1432" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>A new record in two taps</figcaption></figure></li></ul><div class="arrows"><button type="button" class="round" data-step="-1" aria-label="Previous" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-step="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div></dialog><dialog id="smak" class="sheet work smak" aria-labelledby="t-smak"><div class="in"><header class="top"><h2 id="t-smak"><img src="/media/smak.7a62c46c.svg" width="224" height="320" alt="" loading="lazy"><span>Smak</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>Recipes from websites, chats and photos in one Android book. It scales servings, plans the week and writes the shopping list. Free and without ads; Pro gives more help from the AI chef. Now in testing on Google Play: join the testers, then install.</p><div class="actions"><a class="btn main" href="https://groups.google.com/g/steppe-testers" target="_blank" rel="noopener"><span>1. Join the testers</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="btn quiet" href="https://play.google.com/apps/testing/ua.steppe.smak" target="_blank" rel="noopener"><span>2. Install</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div><div class="slides "><ul class="track" tabindex="0" aria-label="Smak: screenshots"><li style="--r:0.46218487394957986"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: All recipes in one book"><img src="/media/smak-en-1.b23219ec.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>All recipes in one book</figcaption></figure></li><li style="--r:0.46218487394957986"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Servings scale themselves"><img src="/media/smak-en-4.c99dab37.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>Servings scale themselves</figcaption></figure></li><li style="--r:0.46218487394957986"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: A chef that does the work"><img src="/media/smak-en-2.4ce82654.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>A chef that does the work</figcaption></figure></li><li style="--r:0.46218487394957986"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Recipes from sites and photos"><img src="/media/smak-en-3.0478ddef.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>Recipes from sites and photos</figcaption></figure></li><li style="--r:0.46218487394957986"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: A menu for the week"><img src="/media/smak-en-6.6c44c346.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>A menu for the week</figcaption></figure></li><li style="--r:0.46218487394957986"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: A ready shopping list"><img src="/media/smak-en-7.ed374d60.webp" width="660" height="1428" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>A ready shopping list</figcaption></figure></li></ul><div class="arrows"><button type="button" class="round" data-step="-1" aria-label="Previous" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-step="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div></dialog><dialog id="precedent" class="sheet work precedent" aria-labelledby="t-precedent"><div class="in"><header class="top"><h2 id="t-precedent"><img src="/media/precedent.d207c714.svg" width="224" height="320" alt="" loading="lazy"><span>Precedent</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>Teams decide something, write it down and forget it. Precedent puts that decision on the Jira ticket that goes against it, with the reason and the source. Made for Atlassian's Codegeist 2026.</p><div class="actions"><button type="button" class="btn main" data-play><span>Watch the video</span><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button><a class="btn quiet" href="https://devpost.com/software/precedent-dy4oqh" target="_blank" rel="noopener"><span>Devpost</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div><div class="slides "><ul class="track" tabindex="0" aria-label="Precedent: screenshots"><li style="--r:1.7777777777777777"><figure><button type="button" class="video" data-video="qDttC4mjy-M" data-title="Precedent in under three minutes" aria-label="Play the video"><img src="/media/precedent-1.35838395.webp" width="1600" height="900" alt="" decoding="async" draggable="false" loading="lazy"><span class="disc"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span></button><figcaption>Precedent in under three minutes</figcaption></figure></li><li style="--r:1.7777777777777777"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: The ticket picks PayPal, the team chose Stripe"><img src="/media/precedent-4.ae170aef.webp" width="1600" height="900" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>The ticket picks PayPal, the team chose Stripe</figcaption></figure></li><li style="--r:1.7777777777777777"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: All decisions in one ledger"><img src="/media/precedent-2.bd5229bd.webp" width="1600" height="900" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>All decisions in one ledger</figcaption></figure></li><li style="--r:1.7777777777777777"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: Exceptions, granted and explained"><img src="/media/precedent-3.73b627ab.webp" width="1600" height="900" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>Exceptions, granted and explained</figcaption></figure></li></ul><div class="arrows"><button type="button" class="round" data-step="-1" aria-label="Previous" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-step="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div></dialog><dialog id="rozklad" class="sheet work rozklad" aria-labelledby="t-rozklad"><div class="in"><header class="top"><h2 id="t-rozklad"><img src="/media/rozklad.83d918c0.svg" width="224" height="320" alt="" loading="lazy"><span>University timetable</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>Type a few letters of a group or a teacher and see the week. It marks the current class, connects to Google Calendar and works offline. Unofficial, for students of the Kharkiv university of economics (KHNEU), in Ukrainian.</p><div class="actions"><a class="btn main" href="https://rozklad.steppe.workers.dev" target="_blank" rel="noopener"><span>Open the timetable</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div><div class="slides "><ul class="track" tabindex="0" aria-label="University timetable: screenshots"><li style="--r:0.5"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: A day on the phone"><img src="/media/rozklad-1.c0d774f0.webp" width="660" height="1320" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>A day on the phone</figcaption></figure></li><li style="--r:1.6"><figure><button type="button" class="pic" data-zoom aria-label="Enlarge: The whole week on a computer"><img src="/media/rozklad-2.80ec8517.webp" width="1800" height="1125" alt="" decoding="async" draggable="false" loading="lazy"></button><figcaption>The whole week on a computer</figcaption></figure></li></ul><div class="arrows"><button type="button" class="round" data-step="-1" aria-label="Previous" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-step="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div></dialog><dialog id="idea" class="sheet idea" aria-labelledby="t-idea"><div class="in"><header class="top"><h2 id="t-idea"><svg class="sm" viewBox="48 48 168 160" fill="currentColor" aria-hidden="true"><circle cx="68" cy="92" r="20"/><circle cx="68" cy="164" r="20"/><path fill-rule="evenodd" d="M116 48h20a80 80 0 0 1 0 160h-20a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zM144 88v80a40 40 0 0 0 0-80z"/></svg><span>Tell me your idea</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>A website, an app, a bot, a translation or something that doesn't have a name yet. Write a few sentences, and I'll reply by email.</p><div class="actions"><a class="btn quiet" href="mailto:denysmakes@gmail.com"><span>denysmakes@gmail.com</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a></div></div><form class="form" action="https://www.steppe.workers.dev/api/forms" method="post" novalidate
+data-error="It didn't send. Check the connection and try again, or write to" data-done="Got it! I'll reply to" data-sending="Sending"
+data-mail="Check the email address" data-short="Write at least a few words"><input type="hidden" name="form-name" value="contact"><input type="hidden" name="app" value="other"><input type="hidden" name="language" value="en"><p class="trap"><label>Website <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><div class="pair"><div><input class="field" name="name" maxlength="80" autocomplete="name" placeholder="Your name" aria-label="Your name"></div><div><input class="field" name="email" type="email" maxlength="120" autocomplete="email" required aria-describedby="e-email" placeholder="Your email" aria-label="Your email"><p class="err" id="e-email" aria-live="polite"></p></div></div><textarea class="field" name="message" maxlength="6000" required aria-describedby="e-message" placeholder="What should I make?" aria-label="What should I make?"></textarea><p class="err" id="e-message" aria-live="polite"></p><div class="end"><button class="btn main" type="submit"><span data-label>Send</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg></button><p>I use your message only to reply and delete it after 12 months. <a href="/privacy/">Privacy</a></p></div><p class="err" id="e-form" aria-live="assertive" data-email="denysmakes@gmail.com"></p></form><div class="done" hidden tabindex="-1"><svg class="grin" viewBox="0 0 160 168" fill="currentColor" aria-hidden="true"><g transform="translate(208 -48) rotate(90)"><circle cx="68" cy="92" r="20"/><circle cx="68" cy="164" r="20"/><path fill-rule="evenodd" d="M116 48h20a80 80 0 0 1 0 160h-20a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zM144 88v80a40 40 0 0 0 0-80z"/></g></svg><p data-done-text></p><button type="button" class="btn quiet" data-again><span>Write another</span></button></div></div></dialog><dialog id="about" class="sheet about" aria-labelledby="t-about"><div class="in"><header class="top"><h2 id="t-about"><svg class="sm" viewBox="48 48 168 160" fill="currentColor" aria-hidden="true"><circle cx="68" cy="92" r="20"/><circle cx="68" cy="164" r="20"/><path fill-rule="evenodd" d="M116 48h20a80 80 0 0 1 0 160h-20a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zM144 88v80a40 40 0 0 0 0-80z"/></svg><span>Hi, I'm Denys</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>I'm from Ukraine. I translate games into Ukrainian, make Android apps and websites, and turn other people's ideas into finished products.</p><p>I used to sign my work as Stepovyk. It's still me, and the old links keep working.</p></div><div class="fig" aria-hidden="true"><svg class="grin" viewBox="0 0 160 168" fill="currentColor" aria-hidden="true"><g transform="translate(208 -48) rotate(90)"><circle cx="68" cy="92" r="20"/><circle cx="68" cy="164" r="20"/><path fill-rule="evenodd" d="M116 48h20a80 80 0 0 1 0 160h-20a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zM144 88v80a40 40 0 0 0 0-80z"/></g></svg></div><div class="links"><a class="btn quiet" href="https://t.me/denysmakes" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a><a class="btn quiet" href="https://www.youtube.com/@denysmakes" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a><a class="btn quiet" href="https://github.com/stepovyk" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a><a class="btn quiet" href="https://www.nexusmods.com/users/174402135" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/></svg><span>Nexus Mods</span></a><a class="btn quiet" href="mailto:denysmakes@gmail.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>denysmakes@gmail.com</span></a></div></div></dialog><dialog id="support" class="sheet support" aria-labelledby="t-support"><div class="in"><header class="top"><h2 id="t-support"><svg class="sm" viewBox="48 48 168 160" fill="currentColor" aria-hidden="true"><circle cx="68" cy="92" r="20"/><circle cx="68" cy="164" r="20"/><path fill-rule="evenodd" d="M116 48h20a80 80 0 0 1 0 160h-20a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zM144 88v80a40 40 0 0 0 0-80z"/></svg><span>Support my work</span></h2><button type="button" class="round big" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header><div class="text"><p>The translations are free, and so is everything essential in the apps. If something of mine was useful to you, a donation gives me more time for the next one. Both links go to Ukrainian banks, so a card from abroad may not work.</p></div><div class="fig" aria-hidden="true"><img src="/media/kopiyka.78b14902.svg" width="224" height="320" alt="" loading="lazy"></div><div class="links"><a class="btn main" href="https://send.monobank.ua/jar/8aeC9dGFrn" target="_blank" rel="noopener"><span>Donate with monobank</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="btn main" href="https://www.privat24.ua/send/kkyqm" target="_blank" rel="noopener"><span>Donate with Privat24</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div></dialog><dialog class="zoom" aria-label="Screenshots"><img alt=""><button type="button" class="round" data-unzoom aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button type="button" class="round" data-turn="-1" aria-label="Previous"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="round" data-turn="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></dialog>
 <script>(() => {
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const root = $('.root');
-const tabs = $('.tabs');
-const pill = $('.pill');
-const buttons = $$('[data-tab]');
-const ids = buttons.map((b) => b.dataset.tab);
-const calm = matchMedia('(prefers-reduced-motion:reduce)');
-const store = { get: () => { try { return sessionStorage.getItem('pick'); } catch { return null; } }, set: (v) => { try { sessionStorage.setItem('pick', v); } catch {} } };
-let now = 0;
-
-const labels = () => {
-  const el = $(`.labs [data-v="${ids[now]}"]`);
-  $('.labs').style.setProperty('--lw', `${Math.ceil(el.getBoundingClientRect().width)}px`);
-};
-const place = () => {
-  const b = buttons[now].getBoundingClientRect();
-  const t = tabs.getBoundingClientRect();
-  pill.style.width = `${b.width}px`;
-  pill.style.height = `${b.height}px`;
-  pill.style.transform = `translate(${b.left - t.left}px,${b.top - t.top}px)`;
-  tabs.classList.add('live');
-};
-const smile = (on) => {
-  root.classList.toggle('smile', on);
-  $('.eyes').setAttribute('aria-pressed', on);
-};
-const warm = () => $$(`#${ids[now]} img[loading]`).forEach((m) => m.removeAttribute('loading'));
-const pick = (i, focus) => {
-  if (i < 0 || i >= ids.length) return;
-  now = i;
-  const id = ids[i];
-  smile(false);
-  root.dataset.pick = id;
-  $$('[data-v]', root).forEach((el) => {
-    const at = ids.indexOf(el.dataset.v);
-    el.classList.toggle('past', at < i);
-    el.classList.toggle('next', at > i);
-    if (el.closest('.dee')) return;
-    if (at === i) el.removeAttribute('aria-hidden');
-    else el.setAttribute('aria-hidden', 'true');
-  });
-  buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
-  $('.cta').href = `#${id}`;
-  $('.dee').setAttribute('aria-label', buttons[i].dataset.goLabel);
-  labels();
-  place();
-  store.set(id);
-  if (document.readyState === 'complete') warm();
-  if (focus) buttons[i].focus();
-};
-
-const quiet = document.referrer.startsWith(location.origin) || calm.matches;
-const saved = ids.indexOf(store.get());
-const hashId = () => { const id = location.hash.slice(1); return id && $(`dialog[id="${CSS.escape(id)}"]`) ? id : null; };
-const start = ids.indexOf(hashId());
-root.classList.toggle('first', !quiet);
-pick(start >= 0 ? start : saved >= 0 && quiet ? saved : 0);
-requestAnimationFrame(() => requestAnimationFrame(() => tabs.classList.add('move')));
-if (!quiet) setTimeout(() => root.classList.remove('first'), 1800);
-
-addEventListener('load', () => setTimeout(warm, 400));
-
-const settle = () => { tabs.classList.remove('move'); place(); labels(); requestAnimationFrame(() => tabs.classList.add('move')); };
-new ResizeObserver(settle).observe(tabs);
-document.fonts?.ready.then(settle);
-
-buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
-tabs.addEventListener('keydown', (e) => {
-  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-  if (!step) return;
-  e.preventDefault();
-  pick(now + step, true);
-});
-
-const face = $('.face');
-let from = null;
-let swiped = false;
-face.addEventListener('pointerdown', (e) => { from = e.clientX; swiped = false; });
-addEventListener('pointerup', (e) => {
-  if (from === null) return;
-  const d = e.clientX - from;
-  from = null;
-  if (Math.abs(d) < 40) return;
-  swiped = true;
-  pick(now + (d < 0 ? 1 : -1));
-  setTimeout(() => { swiped = false; }, 60);
-});
-addEventListener('pointercancel', () => { from = null; });
-$('.eyes').addEventListener('click', () => { if (!swiped) smile(!root.classList.contains('smile')); });
-
-const shape = (el) => {
-  const r = el.getBoundingClientRect();
-  const w = innerWidth;
-  const h = innerHeight;
-  const box = `inset(${Math.max(0, r.top)}px ${Math.max(0, w - r.right)}px ${Math.max(0, h - r.bottom)}px ${Math.max(0, r.left)}px round `;
-  const a = r.width * 0.1071;
-  const b = r.width * 0.7143;
-  const c = r.height * 0.075;
-  const d = r.height * 0.5;
-  return el.classList.contains('dee') ? `${box}${a}px ${b}px ${b}px ${a}px / ${c}px ${d}px ${d}px ${c}px)` : `${box}${'28px '.repeat(4)}/ ${'28px '.repeat(4)})`;
-};
-const FULL = 'inset(0px 0px 0px 0px round 0px 0px 0px 0px / 0px 0px 0px 0px)';
-const seed = (id) => (ids.includes(id) ? $('.dee') : $(`[data-open="${id}"]`));
-let running = null;
-const move = (d, clipPath, opacity, options, after = () => {}) => {
-  const a = d.animate([{ clipPath: clipPath[0], opacity: opacity[0], offset: 0 }, { opacity: 1, offset: opacity[2] }, { clipPath: clipPath[1], opacity: opacity[1], offset: 1 }], { ...options, fill: 'both' });
-  running = a;
-  a.finished.then(() => { after(); a.cancel(); if (running === a) running = null; }, () => {});
-};
-const stopVideo = (d) => $$('iframe', d).forEach((f) => f.replaceWith(f.facade));
-const show = (id, still) => {
-  const d = $(`dialog[id="${id}"]`);
-  if (running) {
-    running.finish();
-    setTimeout(() => { if (hashId() === id) show(id, still); });
-    return;
-  }
-  if (d.open) return;
-  d.showModal();
-  d.scrollTop = 0;
-  document.documentElement.style.overflow = 'hidden';
-  $$('.track', d).forEach((t) => t.dispatchEvent(new Event('scroll')));
-  if (still || calm.matches) return;
-  d.classList.add('show');
-  move(d, [shape(seed(id)), FULL], [0, 1, 0.12], { duration: 560, easing: 'cubic-bezier(.3,.9,.2,1)' });
-  setTimeout(() => d.classList.remove('show'), 1100);
-};
-const hide = (d) => {
-  if (!d?.open) return;
-  const end = () => { stopVideo(d); d.close(); $('.in', d).getAnimations().forEach((x) => x.cancel()); document.documentElement.style.overflow = ''; };
-  running?.finish();
-  if (calm.matches) return end();
-  $('.in', d).animate({ opacity: [1, 0] }, { duration: 140, fill: 'forwards' });
-  move(d, [FULL, shape(seed(d.id))], [1, 0, 0.7], { duration: 400, easing: 'cubic-bezier(.5,0,.2,1)' }, end);
-};
-const sync = (still) => {
-  const id = hashId();
-  const open = $('dialog.sheet[open]');
-  if (open && open.id !== id) hide(open);
-  if (id) {
-    if (ids.includes(id)) pick(ids.indexOf(id));
-    show(id, still);
-  }
-};
-const go = (id) => { smile(false); history.pushState({ sheet: true }, '', `#${id}`); show(id); };
-const back = () => {
-  if (history.state?.sheet) history.back();
-  else { history.replaceState(null, '', location.pathname); hide($('dialog.sheet[open]')); }
-};
-addEventListener('popstate', () => sync());
-$$('[data-go]').forEach((b) => b.addEventListener('click', (e) => {
-  e.preventDefault();
-  if (swiped) return;
-  if (root.classList.contains('smile') && b.classList.contains('dee')) return smile(false);
-  go(ids[now]);
-}));
-$$('[data-open]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); go(b.dataset.open); }));
-$$('dialog.sheet').forEach((d) => {
-  d.addEventListener('cancel', (e) => { e.preventDefault(); back(); });
-  $('[data-close]', d).addEventListener('click', back);
-});
-sync(true);
-
-$$('.slides').forEach((s) => {
-  const t = $('.track', s);
-  const items = [...t.children];
-  const ends = $$('[data-step]', s);
-  if (!ends.length) return;
-  const step = () => items[1].offsetLeft - items[0].offsetLeft;
-  const state = () => {
-    ends[0].setAttribute('aria-disabled', t.scrollLeft < 8);
-    ends[1].setAttribute('aria-disabled', t.scrollLeft + t.clientWidth > t.scrollWidth - 8);
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = $('.root');
+  const tabs = $('.tabs');
+  const pill = $('.pill');
+  const buttons = $$('[data-tab]');
+  const ids = buttons.map((b) => b.dataset.tab);
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const store = {
+    get: () => {
+      try {
+        return sessionStorage.getItem('pick');
+      } catch {
+        return null;
+      }
+    },
+    set: (v) => {
+      try {
+        sessionStorage.setItem('pick', v);
+      } catch {}
+    },
   };
-  t.addEventListener('scroll', state, { passive: true });
-  ends.forEach((b) => b.addEventListener('click', () => {
-    if (b.getAttribute('aria-disabled') === 'true') return;
-    const dir = Number(b.dataset.step);
-    const x = items.map((i) => i.offsetLeft - items[0].offsetLeft);
-    const next = dir > 0 ? x.find((v) => v > t.scrollLeft + 8) : x.filter((v) => v < t.scrollLeft - 8).pop();
-    t.scrollTo({ left: next ?? t.scrollLeft + dir * step(), behavior: calm.matches ? 'auto' : 'smooth' });
-  }));
-});
+  let now = 0;
 
-const zoom = $('.zoom');
-const big = $('img', zoom);
-let pics = [];
-let seen = 0;
-const still = (m, k) => m.animate(k, { duration: calm.matches ? 0 : 360, easing: 'cubic-bezier(.2,.8,.2,1)' });
-const between = () => {
-  const a = $('img', pics[seen]).getBoundingClientRect();
-  const z = big.getBoundingClientRect();
-  return `translate(${a.x + a.width / 2 - z.x - z.width / 2}px,${a.y + a.height / 2 - z.y - z.height / 2}px) scale(${a.width / z.width})`;
-};
-const frame = () => {
-  const m = $('img', pics[seen]);
-  big.width = m.getAttribute('width');
-  big.height = m.getAttribute('height');
-  big.src = m.currentSrc || m.src;
-  big.alt = pics[seen].closest('figure').querySelector('figcaption')?.textContent || pics[seen].getAttribute('aria-label').split(': ')[1];
-  $('[data-turn="-1"]', zoom).setAttribute('aria-disabled', seen === 0);
-  $('[data-turn="1"]', zoom).setAttribute('aria-disabled', seen === pics.length - 1);
-};
-const turn = (n) => {
-  if (!pics[seen + n]) return;
-  seen += n;
-  frame();
-  pics[seen].closest('.track').scrollTo({ left: pics[seen].closest('li').offsetLeft - pics[seen].closest('.track').children[0].offsetLeft });
-  still(big, { opacity: [0, 1], transform: [`translateX(${n * 64}px)`, 'none'] });
-};
-const unzoom = () => {
-  if (!zoom.open || zoom.dataset.out) return;
-  zoom.dataset.out = '1';
-  $$('.round', zoom).forEach((b) => still(b, { opacity: [1, 0] }));
-  zoom.animate({ backgroundColor: ['#2a0614', '#2a061400'] }, { duration: calm.matches ? 0 : 300 });
-  still(big, { transform: ['none', between()] }).finished.then(() => { delete zoom.dataset.out; zoom.close(); });
-};
-$$('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
-  pics = $$('[data-zoom]', b.closest('.track'));
-  seen = pics.indexOf(b);
-  frame();
-  zoom.showModal();
-  zoom.animate({ backgroundColor: ['#2a061400', '#2a0614'] }, { duration: calm.matches ? 0 : 300 });
-  still(big, { transform: [between(), 'none'] });
-}));
-$$('[data-turn]', zoom).forEach((b) => b.addEventListener('click', () => turn(Number(b.dataset.turn))));
-$('[data-unzoom]').addEventListener('click', unzoom);
-big.addEventListener('click', () => { if (!swiped) unzoom(); });
-zoom.addEventListener('cancel', (e) => { e.preventDefault(); unzoom(); });
-zoom.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
-big.addEventListener('pointerdown', (e) => {
-  const x = e.clientX;
-  addEventListener('pointerup', (u) => {
-    if (Math.abs(u.clientX - x) < 40) return;
+  const even = (v) => Math.ceil(v / 2) * 2;
+  const snap = (box) => {
+    const list = $$('.chip span, .btn span, .tabs span, .lang', box).filter((el) => !el.matches('.pill') && el.offsetWidth > 1);
+    list.forEach((el) => {
+      el.style.minWidth = '';
+    });
+    const wide = list.map((el) => even(el.getBoundingClientRect().width));
+    list.forEach((el, i) => {
+      el.style.minWidth = `${wide[i]}px`;
+    });
+  };
+  const labels = () => {
+    const el = $(`.labs [data-v="${ids[now]}"]`);
+    $('.labs').style.setProperty('--lw', `${even(el.getBoundingClientRect().width)}px`);
+  };
+  const place = () => {
+    const b = buttons[now].getBoundingClientRect();
+    const t = tabs.getBoundingClientRect();
+    pill.style.width = `${b.width}px`;
+    pill.style.height = `${b.height}px`;
+    pill.style.transform = `translate(${b.left - t.left}px,${b.top - t.top}px)`;
+    tabs.classList.add('live');
+  };
+  const warm = () => $$(`#${ids[now]} img[loading]`).forEach((m) => m.removeAttribute('loading'));
+  const pick = (i, focus) => {
+    if (i < 0 || i >= ids.length) return;
+    now = i;
+    const id = ids[i];
+    root.dataset.pick = id;
+    $$('[data-v]', root).forEach((el) => {
+      const at = ids.indexOf(el.dataset.v);
+      el.classList.toggle('past', at < i);
+      el.classList.toggle('next', at > i);
+      if (el.closest('.dee')) return;
+      if (at === i) el.removeAttribute('aria-hidden');
+      else el.setAttribute('aria-hidden', 'true');
+    });
+    buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+    $('.cta').href = `#${id}`;
+    $('.dee').setAttribute('aria-label', buttons[i].dataset.goLabel);
+    labels();
+    place();
+    store.set(id);
+    if (document.readyState === 'complete') warm();
+    if (focus) buttons[i].focus();
+  };
+
+  const quiet = document.referrer.startsWith(location.origin) || calm.matches;
+  const saved = ids.indexOf(store.get());
+  const hashId = () => {
+    const id = location.hash.slice(1);
+    return id && $(`dialog[id="${CSS.escape(id)}"]`) ? id : null;
+  };
+  const start = ids.indexOf(hashId());
+  root.classList.toggle('first', !quiet);
+  pick(start >= 0 ? start : saved >= 0 && quiet ? saved : 0);
+  requestAnimationFrame(() => requestAnimationFrame(() => tabs.classList.add('move')));
+  if (!quiet) setTimeout(() => root.classList.remove('first'), 600);
+
+  addEventListener('load', () => setTimeout(warm, 400));
+
+  const settle = () => {
+    tabs.classList.remove('move');
+    snap(root);
+    $$('dialog.sheet[open]').forEach(snap);
+    place();
+    labels();
+    requestAnimationFrame(() => tabs.classList.add('move'));
+  };
+  new ResizeObserver(settle).observe(tabs);
+  document.fonts?.ready.then(settle);
+
+  buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+  tabs.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    pick(now + step, true);
+  });
+
+  const face = $('.face');
+  let from = null;
+  let swiped = false;
+  face.addEventListener('pointerdown', (e) => {
+    from = e.clientX;
+    swiped = false;
+  });
+  addEventListener('pointerup', (e) => {
+    if (from === null) return;
+    const d = e.clientX - from;
+    from = null;
+    if (Math.abs(d) < 40) return;
     swiped = true;
-    turn(u.clientX < x ? 1 : -1);
-    setTimeout(() => { swiped = false; }, 60);
-  }, { once: true });
-});
+    pick(now + (d < 0 ? 1 : -1));
+    setTimeout(() => {
+      swiped = false;
+    }, 60);
+  });
+  addEventListener('pointercancel', () => {
+    from = null;
+  });
 
-$$('[data-video]').forEach((b) => b.addEventListener('click', () => {
-  const f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1&rel=0`;
-  f.title = b.dataset.title;
-  f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-  f.allowFullscreen = true;
-  f.referrerPolicy = 'strict-origin-when-cross-origin';
-  f.facade = b;
-  b.replaceWith(f);
-}));
-$$('[data-play]').forEach((b) => b.addEventListener('click', () => {
-  const d = b.closest('dialog');
-  const t = $('.track', d);
-  t.scrollTo({ left: 0, behavior: calm.matches ? 'auto' : 'smooth' });
-  t.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
-  $('[data-video]', d)?.click();
-}));
+  const shape = (el) => {
+    const r = el.getBoundingClientRect();
+    const u = r.width / 112;
+    const corners = el.classList.contains('dee') ? [12 * u, 80 * u, 80 * u, 12 * u] : [28, 28, 28, 28];
+    const sides = [r.top, innerWidth - r.right, innerHeight - r.bottom, r.left].map((v) => Math.max(0, v));
+    return `inset(${sides.join('px ')}px round ${corners.join('px ')}px)`;
+  };
+  const FULL = 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)';
+  const seed = (id) => (ids.includes(id) ? $('.dee') : $(`[data-open="${id}"]`));
+  let running = null;
+  const move = (d, clipPath, opacity, options, after = () => {}) => {
+    const a = d.animate(
+      [
+        { clipPath: clipPath[0], opacity: opacity[0], offset: 0 },
+        { opacity: 1, offset: opacity[2] },
+        { clipPath: clipPath[1], opacity: opacity[1], offset: 1 },
+      ],
+      { ...options, fill: 'both' },
+    );
+    running = a;
+    a.finished.then(
+      () => {
+        after();
+        a.cancel();
+        if (running === a) running = null;
+      },
+      () => {},
+    );
+  };
+  const stopVideo = (d) => $$('iframe', d).forEach((f) => f.replaceWith(f.facade));
+  const show = (id, still) => {
+    const d = $(`dialog[id="${id}"]`);
+    if (running) {
+      running.finish();
+      setTimeout(() => {
+        if (hashId() === id) show(id, still);
+      });
+      return;
+    }
+    if (d.open) return;
+    d.showModal();
+    snap(d);
+    d.scrollTop = 0;
+    document.documentElement.style.overflow = 'hidden';
+    $$('.track', d).forEach((t) => t.dispatchEvent(new Event('scroll')));
+    if (still || calm.matches) return;
+    d.classList.add('show');
+    move(d, [shape(seed(id)), FULL], [0, 1, 0.12], { duration: 440, easing: 'cubic-bezier(.3,.9,.2,1)' });
+    setTimeout(() => d.classList.remove('show'), 600);
+  };
+  const hide = (d) => {
+    if (!d?.open) return;
+    const end = () => {
+      stopVideo(d);
+      d.close();
+      $('.in', d)
+        .getAnimations()
+        .forEach((x) => x.cancel());
+      document.documentElement.style.overflow = '';
+    };
+    running?.finish();
+    if (calm.matches) return end();
+    $('.in', d).animate({ opacity: [1, 0] }, { duration: 140, fill: 'forwards' });
+    move(d, [FULL, shape(seed(d.id))], [1, 0, 0.7], { duration: 400, easing: 'cubic-bezier(.5,0,.2,1)' }, end);
+  };
+  const sync = (still) => {
+    const id = hashId();
+    const open = $('dialog.sheet[open]');
+    if (open && open.id !== id) hide(open);
+    if (id) {
+      if (ids.includes(id)) pick(ids.indexOf(id));
+      show(id, still);
+    }
+  };
+  const go = (id) => {
+    history.pushState({ sheet: true }, '', `#${id}`);
+    show(id);
+  };
+  const back = () => {
+    if (history.state?.sheet) history.back();
+    else {
+      history.replaceState(null, '', location.pathname);
+      hide($('dialog.sheet[open]'));
+    }
+  };
+  addEventListener('popstate', () => sync());
+  $$('[data-go]').forEach((b) =>
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (swiped) return;
+      go(ids[now]);
+    }),
+  );
+  $$('[data-open]').forEach((b) =>
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      go(b.dataset.open);
+    }),
+  );
+  $$('dialog.sheet').forEach((d) => {
+    d.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      back();
+    });
+    $('[data-close]', d).addEventListener('click', back);
+  });
+  sync(true);
 
-const form = $('.form');
-const done = $('.done');
-const send = $('[type=submit]', form);
-const word = $('[data-label]', form);
-const idle = word.textContent;
-const fail = (name, text) => {
-  const f = form.elements[name];
-  $(`#e-${name}`).textContent = text;
-  if (text) f.setAttribute('aria-invalid', 'true');
-  else f.removeAttribute('aria-invalid');
-  return text;
-};
-const check = (name) => {
-  const v = form.elements[name].value.trim();
-  return name === 'email' ? fail(name, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : form.dataset.mail) : fail(name, v.length >= 5 ? '' : form.dataset.short);
-};
-['email', 'message'].forEach((n) => form.elements[n].addEventListener('input', (e) => { if (e.target.hasAttribute('aria-invalid')) check(n); }));
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (send.disabled) return;
-  const bad = ['email', 'message'].filter(check);
-  if (bad.length) return form.elements[bad[0]].focus();
-  const out = $('#e-form');
-  out.textContent = '';
-  send.disabled = true;
-  word.textContent = form.dataset.sending;
-  try {
-    const r = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
-    if (!r.ok) throw new Error(r.status);
-    $('[data-done-text]').textContent = `${form.dataset.done} ${form.elements.email.value.trim()}`;
-    form.reset();
-    form.hidden = true;
-    done.hidden = false;
-    done.focus();
-  } catch {
-    const a = document.createElement('a');
-    a.href = `mailto:${out.dataset.email}`;
-    a.textContent = out.dataset.email;
-    out.append(`${form.dataset.error} `, a);
-  }
-  send.disabled = false;
-  word.textContent = idle;
-  if (!form.hidden) send.focus();
-});
-$('[data-again]').addEventListener('click', () => { done.hidden = true; form.hidden = false; form.elements.message.focus(); });
+  $$('.slides').forEach((s) => {
+    const t = $('.track', s);
+    const items = [...t.children];
+    const ends = $$('[data-step]', s);
+    if (!ends.length) return;
+    const step = () => items[1].offsetLeft - items[0].offsetLeft;
+    const state = () => {
+      ends[0].setAttribute('aria-disabled', t.scrollLeft < 8);
+      ends[1].setAttribute('aria-disabled', t.scrollLeft + t.clientWidth > t.scrollWidth - 8);
+    };
+    t.addEventListener('scroll', state, { passive: true });
+    ends.forEach((b) =>
+      b.addEventListener('click', () => {
+        if (b.getAttribute('aria-disabled') === 'true') return;
+        const dir = Number(b.dataset.step);
+        const x = items.map((i) => i.offsetLeft - items[0].offsetLeft);
+        const next = dir > 0 ? x.find((v) => v > t.scrollLeft + 8) : x.filter((v) => v < t.scrollLeft - 8).pop();
+        t.scrollTo({ left: next ?? t.scrollLeft + dir * step(), behavior: calm.matches ? 'auto' : 'smooth' });
+      }),
+    );
+  });
+
+  const zoom = $('.zoom');
+  const big = $('img', zoom);
+  let pics = [];
+  let seen = 0;
+  const still = (m, k) => m.animate(k, { duration: calm.matches ? 0 : 360, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  const between = () => {
+    const a = $('img', pics[seen]).getBoundingClientRect();
+    const z = big.getBoundingClientRect();
+    return `translate(${a.x + a.width / 2 - z.x - z.width / 2}px,${a.y + a.height / 2 - z.y - z.height / 2}px) scale(${a.width / z.width})`;
+  };
+  const frame = () => {
+    const m = $('img', pics[seen]);
+    const [w, h] = ['width', 'height'].map((k) => Number(m.getAttribute(k)));
+    big.style.setProperty('--r', w / h);
+    big.style.setProperty('--max', `${w}px`);
+    big.src = m.currentSrc || m.src;
+    big.alt = pics[seen].closest('figure').querySelector('figcaption')?.textContent || pics[seen].getAttribute('aria-label').split(': ')[1];
+    $('[data-turn="-1"]', zoom).setAttribute('aria-disabled', seen === 0);
+    $('[data-turn="1"]', zoom).setAttribute('aria-disabled', seen === pics.length - 1);
+  };
+  const turn = (n) => {
+    if (!pics[seen + n]) return;
+    seen += n;
+    frame();
+    pics[seen].closest('.track').scrollTo({ left: pics[seen].closest('li').offsetLeft - pics[seen].closest('.track').children[0].offsetLeft });
+    still(big, { opacity: [0, 1] });
+  };
+  const unzoom = () => {
+    if (!zoom.open || zoom.dataset.out) return;
+    zoom.dataset.out = '1';
+    $$('.round', zoom).forEach((b) => still(b, { opacity: [1, 0] }));
+    zoom.animate({ backgroundColor: ['#2a0614', '#2a061400'] }, { duration: calm.matches ? 0 : 300 });
+    still(big, { transform: ['none', between()] }).finished.then(() => {
+      delete zoom.dataset.out;
+      zoom.close();
+    });
+  };
+  $$('[data-zoom]').forEach((b) =>
+    b.addEventListener('click', () => {
+      pics = $$('[data-zoom]', b.closest('.track'));
+      seen = pics.indexOf(b);
+      frame();
+      zoom.showModal();
+      zoom.animate({ backgroundColor: ['#2a061400', '#2a0614'] }, { duration: calm.matches ? 0 : 300 });
+      still(big, { transform: [between(), 'none'] });
+    }),
+  );
+  $$('[data-turn]', zoom).forEach((b) => b.addEventListener('click', () => turn(Number(b.dataset.turn))));
+  $('[data-unzoom]').addEventListener('click', unzoom);
+  big.addEventListener('click', () => {
+    if (!swiped) unzoom();
+  });
+  zoom.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    unzoom();
+  });
+  zoom.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') turn(1);
+    if (e.key === 'ArrowLeft') turn(-1);
+  });
+  big.addEventListener('pointerdown', (e) => {
+    const x = e.clientX;
+    addEventListener(
+      'pointerup',
+      (u) => {
+        if (Math.abs(u.clientX - x) < 40) return;
+        swiped = true;
+        turn(u.clientX < x ? 1 : -1);
+        setTimeout(() => {
+          swiped = false;
+        }, 60);
+      },
+      { once: true },
+    );
+  });
+
+  $$('[data-video]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1&rel=0`;
+      f.title = b.dataset.title;
+      f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.facade = b;
+      b.replaceWith(f);
+    }),
+  );
+  $$('[data-play]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const d = b.closest('dialog');
+      const t = $('.track', d);
+      t.scrollTo({ left: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+      t.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+      $('[data-video]', d)?.click();
+    }),
+  );
+
+  const form = $('.form');
+  const done = $('.done');
+  const send = $('[type=submit]', form);
+  const word = $('[data-label]', form);
+  const idle = word.textContent;
+  const fail = (name, text) => {
+    const f = form.elements[name];
+    $(`#e-${name}`).textContent = text;
+    if (text) f.setAttribute('aria-invalid', 'true');
+    else f.removeAttribute('aria-invalid');
+    return text;
+  };
+  const check = (name) => {
+    const v = form.elements[name].value.trim();
+    return name === 'email' ? fail(name, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : form.dataset.mail) : fail(name, v.length >= 5 ? '' : form.dataset.short);
+  };
+  ['email', 'message'].forEach((n) =>
+    form.elements[n].addEventListener('input', (e) => {
+      if (e.target.hasAttribute('aria-invalid')) check(n);
+    }),
+  );
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (send.disabled) return;
+    const bad = ['email', 'message'].filter(check);
+    if (bad.length) return form.elements[bad[0]].focus();
+    const out = $('#e-form');
+    out.textContent = '';
+    send.disabled = true;
+    word.textContent = form.dataset.sending;
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+      if (!r.ok) throw new Error(r.status);
+      $('[data-done-text]').textContent = `${form.dataset.done} ${form.elements.email.value.trim()}`;
+      form.reset();
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch {
+      const a = document.createElement('a');
+      a.href = `mailto:${out.dataset.email}`;
+      a.textContent = out.dataset.email;
+      out.append(`${form.dataset.error} `, a);
+    }
+    send.disabled = false;
+    word.textContent = idle;
+    if (!form.hidden) send.focus();
+  });
+  $('[data-again]').addEventListener('click', () => {
+    done.hidden = true;
+    form.hidden = false;
+    form.elements.message.focus();
+  });
 })();</script>
 </body>
 </html>
