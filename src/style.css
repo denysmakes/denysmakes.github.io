@@ -52,7 +52,7 @@ h1 .next .w,.labs .next{transform:translateY(132%);opacity:0}
 .labs span{grid-area:1/1;justify-self:start;transition:transform .5s var(--out),opacity .24s}
 
 .stage{container-type:size;height:100%;min-height:0;display:grid;place-items:center}
-.face{--u:min(100cqw/180,100cqh/160,6px);position:relative;width:calc(var(--u)*168);height:calc(var(--u)*160);touch-action:pan-y;transition:transform .64s var(--spring)}
+.face{--u:round(down,min(100cqw/180,100cqh/160,6px),.125px);position:relative;width:calc(var(--u)*168);height:calc(var(--u)*160);touch-action:pan-y;transition:transform .64s var(--spring)}
 .eyes{position:absolute;left:calc(var(--u)*-4);top:calc(var(--u)*20);width:calc(var(--u)*48);height:calc(var(--u)*120);border-radius:calc(var(--u)*24)}
 .eyes i{position:absolute;left:calc(var(--u)*4);width:calc(var(--u)*40);height:calc(var(--u)*40);border-radius:50%;background:var(--ink);transition:background .24s,transform .3s var(--spring)}
 .eyes i:first-child{top:calc(var(--u)*4)}.eyes i:last-child{bottom:calc(var(--u)*4)}
@@ -77,10 +77,10 @@ h1 .next .w,.labs .next{transform:translateY(132%);opacity:0}
 .tabs .i{width:28px;height:28px}
 .tabs [aria-pressed=true]{color:#fff;cursor:default}
 .tabs [aria-pressed=true]>*{transition:color .1s .06s,transform .24s}
-.tabs [data-tab=idea]{background:#fff}
 .tabs:not(.live) [aria-pressed=true]{background:var(--ink)}
 .pill{position:absolute;z-index:1;left:0;top:0;border-radius:24px;background:var(--ink);opacity:0;pointer-events:none}
 .live .pill{opacity:1}
+.live [aria-pressed=true]{background:var(--ink);transition:background 0s .32s}
 .move .pill{transition:transform .44s cubic-bezier(.3,1.1,.4,1)}
 
 .sheet{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ink);color:#fff;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
@@ -231,7 +231,7 @@ figcaption{font-size:20px;line-height:28px;font-weight:600;color:#ffeae1}
 @media (max-width:899px){
 .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:clamp(16px,3vh,32px)}
 h1{font-size:clamp(38px,min(11.8vw,6.6vh),88px)}
-.face{--u:min(100cqw/180,100cqh/160)}
+.face{--u:round(down,min(100cqw/180,100cqh/160),.125px)}
 .in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-content:start}
 .text{align-self:start}
 .work .track{--h:min(64vh,600px)}
