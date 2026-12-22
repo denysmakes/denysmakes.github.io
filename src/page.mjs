@@ -18,7 +18,6 @@ export const type = (s) =>
     .replace(/World at War/g, 'World\u00a0at\u00a0War')
     .replace(/Google (Play|C|К)/g, 'Google\u00a0$1');
 
-export const mark = MARK;
 export const logo = `<svg viewBox="40 20 720 240" fill="currentColor" aria-hidden="true">${MARK}<path d="${ENYS}"/></svg>`;
 
 const SMILE = `<g transform="translate(208 -48) rotate(90)">${MARK}</g>`;
@@ -60,7 +59,7 @@ const slides = (v, ui, name, shots, { captions = true, video = null, cls = '' } 
       ${shots
         .map(
           (s, i) => `
-        <li style="--r:${s.w / s.h}">
+        <li style="--ratio:${s.w / s.h}">
           <figure>${picture(v, ui, s, i ? null : video)}${captions ? `<figcaption>${type(s.alt)}</figcaption>` : ''}</figure>
         </li>`,
         )
@@ -75,7 +74,7 @@ const top = (v, id, ui, title) => `
       ${order.includes(id) && id !== 'idea' ? art(v, id) : face('sm', '48 48 168 160', MARK)}
       <span>${type(title)}</span>
     </h2>
-    <button type="button" class="round big" data-close aria-label="${esc(ui.close)}">${icon('close')}</button>
+    <button type="button" class="round" data-close aria-label="${esc(ui.close)}">${icon('close')}</button>
   </header>`;
 
 const sheet = (id, cls, html) => `
@@ -123,7 +122,7 @@ const label = (text) => `placeholder="${esc(text)}" aria-label="${esc(text)}"`;
 
 const ideaForm = (p, f, site) => `
   <form class="form" action="${site.form}" method="post" novalidate
-    data-error="${esc(f.error)}" data-done="${esc(f.done)}" data-sending="${esc(f.sending)}"
+    data-error="${esc(f.error)}" data-sending="${esc(f.sending)}"
     data-mail="${esc(f.badEmail)}" data-short="${esc(f.short)}">
     <input type="hidden" name="form-name" value="contact">
     <input type="hidden" name="app" value="other">
@@ -148,7 +147,7 @@ const ideaForm = (p, f, site) => `
   </form>
   <div class="done" hidden tabindex="-1">
     ${grin}
-    <p data-done-text></p>
+    <p>${type(f.done)}<br><span class="to" data-done-mail></span></p>
     <button type="button" class="btn quiet" data-again><span>${type(f.again)}</span></button>
   </div>`;
 
@@ -318,7 +317,7 @@ export function render(p, site, { css, js, csp, v }) {
   ].join('');
   return `${head(p, site, { css, csp, title })}
 <script type="application/ld+json">${about(p, site)}</script>
-<noscript><style>dialog.sheet{display:block;position:static;height:auto}</style></noscript>
+<noscript><style>dialog.sheet{display:block;position:static;height:auto}.root [data-v]:not([data-v=games]),.tabs,.arrows,[data-close]{display:none}</style></noscript>
 </head>
 <body>
 ${tidy(`<div class="root" data-pick="games">

@@ -260,12 +260,9 @@ h1 .v {
 .labs span {
   transition: opacity var(--base) var(--fast);
 }
-.past .ln,
-.next .ln,
-.subs .past,
-.subs .next,
-.labs .past,
-.labs .next {
+.off .ln,
+.subs .off,
+.labs .off {
   opacity: 0;
   transition: opacity var(--fast);
 }
@@ -359,10 +356,8 @@ h1 .ln:first-child {
   transition: opacity var(--base);
   pointer-events: none;
 }
-.scr.past,
-.scr.next,
-.obj.past,
-.obj.next {
+.scr.off,
+.obj.off {
   opacity: 0;
 }
 
@@ -456,8 +451,13 @@ h1 .ln:first-child {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  min-height: var(--thumb);
+  padding-right: 72px;
+}
+[data-close] {
+  position: absolute;
+  top: calc(var(--rim) + (var(--thumb) - 56px) / 2);
+  right: var(--pad);
 }
 .top h2 {
   display: flex;
@@ -492,7 +492,8 @@ h1 .ln:first-child {
   color: #fff;
   transition:
     background var(--base),
-    opacity var(--base);
+    opacity var(--base),
+    visibility var(--base);
 }
 .round .i {
   width: 28px;
@@ -562,6 +563,7 @@ h1 .ln:first-child {
   outline-offset: 0;
 }
 .track li {
+  --r: var(--ratio);
   flex: none;
   width: var(--w);
   scroll-snap-align: start;
@@ -787,7 +789,7 @@ figcaption {
 }
 .fit .round[aria-disabled='true'] {
   opacity: 0;
-  pointer-events: none;
+  visibility: hidden;
 }
 
 .form,
@@ -835,6 +837,11 @@ textarea.field {
 .field[aria-invalid='true'] {
   box-shadow: 0 0 0 4px var(--alert);
 }
+.field[aria-invalid='true']:focus {
+  box-shadow:
+    0 0 0 4px var(--alert),
+    0 0 0 8px var(--hot);
+}
 .err {
   color: var(--alert);
   font-weight: 600;
@@ -877,6 +884,11 @@ textarea.field {
   font-weight: 700;
   outline: 0;
   overflow-wrap: anywhere;
+}
+.to {
+  font-size: var(--text);
+  line-height: round(1.5em, 4px);
+  font-weight: 600;
 }
 .grin {
   --s: round(clamp(120px, 24vh, 200px), 40px);
@@ -1062,15 +1074,12 @@ textarea.field {
   .work .top img {
     --thumb: round(clamp(72px, 11vh, 120px), 4px);
   }
+  .idea .top h2 {
+    gap: 28px;
+  }
   .idea .top .sm {
     width: 105px;
     height: 100px;
-  }
-  .work .big,
-  .idea .big {
-    position: absolute;
-    top: var(--rim);
-    right: var(--pad);
   }
   .work .text,
   .idea .text {
@@ -1091,12 +1100,10 @@ textarea.field {
 
 @media (max-width: 1499px) {
   .card .btn {
-    gap: 8px;
     font-size: 18px;
   }
   .card .btn .i {
-    width: 20px;
-    height: 20px;
+    display: none;
   }
 }
 
@@ -1105,7 +1112,7 @@ textarea.field {
     row-gap: 20px;
   }
   .games .track li {
-    --r: 2.2 !important ;
+    --r: 2.2;
   }
   .games .track img {
     object-position: 0 30%;
@@ -1125,12 +1132,6 @@ textarea.field {
   .card .btn {
     min-height: 48px;
     padding: 8px;
-    gap: 8px;
-    font-size: 18px;
-  }
-  .card .btn .i {
-    width: 20px;
-    height: 20px;
   }
   .card .actions {
     padding-top: 8px;
@@ -1148,18 +1149,18 @@ textarea.field {
   .chip.wide {
     display: none;
   }
+  .about .links .btn {
+    grid-column: span 2;
+  }
+  .about .links .btn:nth-child(n + 4) {
+    grid-column: span 3;
+  }
 }
 
 @media (max-width: 1179px) {
   :root {
     --card-gap: 28px;
     --card: calc((var(--wide) - var(--card-gap)) / 2);
-  }
-  .about .links .btn {
-    grid-column: span 2;
-  }
-  .about .links .btn:nth-child(n + 4) {
-    grid-column: span 3;
   }
   .cards {
     grid-template-columns: repeat(2, var(--card));
@@ -1315,6 +1316,7 @@ textarea.field {
   }
   .actions .btn {
     flex: 1 1 100%;
+    padding: 12px 16px;
   }
   .sheet .links .btn:nth-child(n) {
     grid-column: 1 / -1;
@@ -1345,16 +1347,31 @@ textarea.field {
     height: 32px;
     margin-left: 4px;
   }
-  .zoom img {
-    --w: round(down, min(100vw, 100dvh * var(--r)), 2px);
-    border-radius: 0;
+  .zoom {
+    padding-bottom: 104px;
   }
-  .zoom [data-turn] {
+  .zoom img {
+    --w: round(down, min(100vw - 32px, (100dvh - 128px) * var(--r)), 2px);
+  }
+  .zoom [data-turn],
+  .zoom [data-unzoom] {
     top: auto;
     bottom: 24px;
   }
-  .zoom .round {
-    background: var(--ink);
+  .zoom [data-unzoom] {
+    right: calc(50% - 28px);
+  }
+}
+
+@media (max-width: 699px) and (min-height: 760px) {
+  .support .in {
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  .support .fig {
+    display: grid;
+  }
+  .support .fig img {
+    --s: round(28vh, 4px);
   }
 }
 
@@ -1441,7 +1458,7 @@ textarea.field {
   }
 }
 
-@media (max-height: 480px) and (min-width: 600px) {
+@media (max-height: 540px) and (min-width: 600px) {
   :root {
     --cols: 6;
     --gap: 8px;

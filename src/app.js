@@ -54,8 +54,7 @@
     root.dataset.pick = id;
     $$('[data-v]', root).forEach((el) => {
       const at = ids.indexOf(el.dataset.v);
-      el.classList.toggle('past', at < i);
-      el.classList.toggle('next', at > i);
+      el.classList.toggle('off', at !== i);
       if (el.closest('.dee')) return;
       if (at === i) el.removeAttribute('aria-hidden');
       else el.setAttribute('aria-hidden', 'true');
@@ -103,27 +102,27 @@
     pick(now + step, true);
   });
 
-  const face = $('.face');
-  let from = null;
   let swiped = false;
-  face.addEventListener('pointerdown', (e) => {
-    from = e.clientX;
-    swiped = false;
-  });
-  addEventListener('pointerup', (e) => {
-    if (from === null) return;
-    const d = e.clientX - from;
-    from = null;
-    if (Math.abs(d) < 40) return;
-    swiped = true;
-    pick(now + (d < 0 ? 1 : -1));
-    setTimeout(() => {
-      swiped = false;
-    }, 60);
-  });
-  addEventListener('pointercancel', () => {
-    from = null;
-  });
+  const swipe = (el, turn) => {
+    let from = null;
+    el.addEventListener('pointerdown', (e) => {
+      from = e.clientX;
+    });
+    addEventListener('pointercancel', () => {
+      from = null;
+    });
+    addEventListener('pointerup', (e) => {
+      const way = from === null ? 0 : e.clientX - from;
+      from = null;
+      if (Math.abs(way) < 40) return;
+      swiped = true;
+      turn(way < 0 ? 1 : -1);
+      setTimeout(() => {
+        swiped = false;
+      }, 60);
+    });
+  };
+  swipe($('.face'), (n) => pick(now + n));
 
   const shape = (el) => {
     const r = el.getBoundingClientRect();
@@ -169,7 +168,6 @@
     snap(d);
     d.scrollTop = 0;
     document.documentElement.style.overflow = 'hidden';
-    $$('.track', d).forEach((t) => t.dispatchEvent(new Event('scroll')));
     if (still || calm.matches) return;
     d.classList.add('show');
     move(d, [shape(seed(id)), FULL], [0, 1, 0.12], { duration: 440, easing: 'cubic-bezier(.3,.9,.2,1)' });
@@ -240,9 +238,13 @@
     if (!ends.length) return;
     const step = () => items[1].offsetLeft - items[0].offsetLeft;
     const state = () => {
-      ends[0].setAttribute('aria-disabled', t.scrollLeft < 8);
-      ends[1].setAttribute('aria-disabled', t.scrollLeft + t.clientWidth > t.scrollWidth - 8);
+      const shut = [t.scrollLeft < 8, t.scrollLeft + t.clientWidth > t.scrollWidth - 8];
+      ends.forEach((b, i) => {
+        b.setAttribute('aria-disabled', shut[i]);
+        if (shut[i] && !shut[1 - i] && b === document.activeElement && s.classList.contains('fit')) ends[1 - i].focus();
+      });
     };
+    new ResizeObserver(state).observe(t);
     t.addEventListener('scroll', state, { passive: true });
     ends.forEach((b) =>
       b.addEventListener('click', () => {
@@ -257,6 +259,7 @@
 
   const zoom = $('.zoom');
   const big = $('img', zoom);
+  const ink = getComputedStyle(root).getPropertyValue('--ink');
   let pics = [];
   let seen = 0;
   const still = (m, k) => m.animate(k, { duration: calm.matches ? 0 : 360, easing: 'cubic-bezier(.2,.8,.2,1)' });
@@ -286,7 +289,7 @@
     if (!zoom.open || zoom.dataset.out) return;
     zoom.dataset.out = '1';
     $$('.round', zoom).forEach((b) => still(b, { opacity: [1, 0] }));
-    zoom.animate({ backgroundColor: ['#2a0614', '#2a061400'] }, { duration: calm.matches ? 0 : 300 });
+    zoom.animate({ backgroundColor: [ink, 'transparent'] }, { duration: calm.matches ? 0 : 300 });
     still(big, { transform: ['none', between()] }).finished.then(() => {
       delete zoom.dataset.out;
       zoom.close();
@@ -298,7 +301,7 @@
       seen = pics.indexOf(b);
       frame();
       zoom.showModal();
-      zoom.animate({ backgroundColor: ['#2a061400', '#2a0614'] }, { duration: calm.matches ? 0 : 300 });
+      zoom.animate({ backgroundColor: ['transparent', ink] }, { duration: calm.matches ? 0 : 300 });
       still(big, { transform: [between(), 'none'] });
     }),
   );
@@ -315,21 +318,7 @@
     if (e.key === 'ArrowRight') turn(1);
     if (e.key === 'ArrowLeft') turn(-1);
   });
-  big.addEventListener('pointerdown', (e) => {
-    const x = e.clientX;
-    addEventListener(
-      'pointerup',
-      (u) => {
-        if (Math.abs(u.clientX - x) < 40) return;
-        swiped = true;
-        turn(u.clientX < x ? 1 : -1);
-        setTimeout(() => {
-          swiped = false;
-        }, 60);
-      },
-      { once: true },
-    );
-  });
+  swipe(big, turn);
 
   $$('[data-video]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -341,6 +330,7 @@
       f.referrerPolicy = 'strict-origin-when-cross-origin';
       f.facade = b;
       b.replaceWith(f);
+      f.focus();
     }),
   );
   $$('[data-play]').forEach((b) =>
@@ -386,7 +376,7 @@
     try {
       const r = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
       if (!r.ok) throw new Error(r.status);
-      $('[data-done-text]').textContent = `${form.dataset.done} ${form.elements.email.value.trim()}`;
+      $('[data-done-mail]').textContent = form.elements.email.value.trim();
       form.reset();
       form.hidden = true;
       done.hidden = false;
@@ -399,7 +389,9 @@
     }
     send.disabled = false;
     word.textContent = idle;
-    if (!form.hidden) send.focus();
+    if (form.hidden) return;
+    send.focus();
+    out.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
   });
   $('[data-again]').addEventListener('click', () => {
     done.hidden = true;

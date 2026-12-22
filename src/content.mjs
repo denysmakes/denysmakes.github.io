@@ -40,7 +40,6 @@ export const pages = {
     lang: 'en',
     path: '/',
     other: { lang: 'uk', path: '/uk/', name: 'УКР', label: 'Українською' },
-    name: 'EN',
     title: 'Denys makes',
     description: 'Denys makes games speak Ukrainian, builds Android apps and turns ideas into finished products.',
     ui: {
@@ -52,7 +51,6 @@ export const pages = {
       prev: 'Previous',
       next: 'Next',
       projects: 'Projects',
-      language: 'Language',
       shots: 'Screenshots',
       play: 'Play the video',
       telegram: 'Telegram',
@@ -252,7 +250,6 @@ export const pages = {
     lang: 'uk',
     path: '/uk/',
     other: { lang: 'en', path: '/', name: 'EN', label: 'In English' },
-    name: 'УКР',
     title: 'Denys makes',
     description: 'Денис перекладає ігри українською, робить застосунки для Android і перетворює чужі ідеї на готові продукти.',
     ui: {
@@ -264,7 +261,6 @@ export const pages = {
       prev: 'Назад',
       next: 'Далі',
       projects: 'Проєкти',
-      language: 'Мова',
       shots: 'Знімки екрана',
       play: 'Дивитися відео',
       telegram: 'Telegram',
@@ -426,7 +422,7 @@ export const pages = {
       title: 'Привіт, я Денис',
       text: [
         'Я з України. Перекладаю ігри українською, роблю застосунки для Android і сайти, перетворюю чужі ідеї на готові продукти.',
-        'Раніше підписувався як Stepovyk. Це досі я, і старі посилання працюють.',
+        'Раніше підписувався як Stepovyk. Це досі\u00a0я, і старі посилання працюють.',
       ],
     },
     support: {
