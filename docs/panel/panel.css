@@ -1,0 +1,26 @@
+@font-face { font-family: "B612"; font-weight: 400; src: url("b612-400.woff2") format("woff2"); }
+@font-face { font-family: "B612"; font-weight: 700; src: url("b612-700.woff2") format("woff2"); }
+:root { --width: min(1200px, 100vw - 88px, (100dvh - 208px) * 1200 / 720); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #dbe2e7; color: #0c1013; font: 400 24px/1 "B612", sans-serif; }
+main { display: grid; gap: 24px; padding: 24px 0; }
+.device { padding: 24px; border-radius: 40px; background: #0c1013; box-shadow: 0 24px 64px rgb(12 16 19 / 28%); }
+canvas { display: block; width: var(--width); aspect-ratio: 1200 / 720; border-radius: 16px; touch-action: none; cursor: pointer; outline: none; }
+canvas:focus-visible { outline: 4px solid #43c6ef; outline-offset: 4px; }
+.plant { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.tap, .water { position: relative; display: flex; align-items: center; gap: 16px; height: 80px; padding: 0 28px; border: 0; border-radius: 24px; background: #fff; color: inherit; font: inherit; overflow: hidden; cursor: pointer; transition: background-color .16s; }
+.tap { background: linear-gradient(90deg, #8fdcf5 var(--open), #fff var(--open)); }
+.tap:hover { background: linear-gradient(90deg, #7ad4f1 var(--open), #f1f5f7 var(--open)); }
+.water[aria-pressed="true"] { background: #8fdcf5; }
+.water[aria-pressed="true"]:hover { background: #7ad4f1; }
+.water:hover { background: #f1f5f7; }
+.tap svg, .water svg { width: 36px; height: 36px; fill: currentColor; }
+output { margin-left: auto; font-weight: 700; }
+.tap input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tap:focus-within:has(:focus-visible), .water:focus-visible { outline: 4px solid #0b6e8f; outline-offset: 4px; }
+@media (max-width: 760px) {
+  :root { --width: calc(100vw - 48px); }
+  .device { padding: 12px; border-radius: 24px; }
+  .plant { grid-template-columns: 1fr; gap: 16px; }
+  .tap, .water { height: 64px; font-size: 20px; }
+}

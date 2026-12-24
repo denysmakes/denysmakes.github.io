@@ -28,6 +28,7 @@ const v = (p) => {
 };
 for (const f of readdirSync(at('./fonts'))) cpSync(at(`./fonts/${f}`), at(`./docs/fonts/${f}`));
 cpSync(at('./brand'), at('./docs'), { recursive: true });
+cpSync(at('./demos'), at('./docs'), { recursive: true });
 
 const css = read('./src/style.css')
   .replace(/\s*\n\s*/g, ' ')
